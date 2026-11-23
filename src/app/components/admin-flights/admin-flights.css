@@ -30,7 +30,7 @@ td {
   border-bottom: 1px solid var(--border);
 }
 th {
-  background: #eef1f8;
+  background: #e1efee;
 }
 .actions {
   display: flex;

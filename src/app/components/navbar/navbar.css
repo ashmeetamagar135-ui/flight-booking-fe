@@ -26,7 +26,7 @@
   flex: 1;
 }
 .links a {
-  color: #cfd8ea;
+  color: #cfe9e7;
   text-decoration: none;
   padding: 0.3rem 0.1rem;
   border-bottom: 2px solid transparent;
@@ -45,7 +45,7 @@
   font-size: 0.8rem;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: #2c3e66;
+  background: #1d7f86;
 }
 .role-chip.admin {
   background: var(--accent);
@@ -53,5 +53,5 @@
 }
 .nav .btn-ghost {
   color: #fff;
-  border-color: #5d6f99;
+  border-color: #6fb3b8;
 }

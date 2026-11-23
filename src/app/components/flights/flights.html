@@ -1,4 +1,10 @@
-<h1>Find a flight</h1>
+<section class="hero">
+  <img class="hero-img" src="images/hero.svg" alt="" />
+  <div class="hero-text">
+    <h1>Find your next flight</h1>
+    <p>Search, choose your seat and fly.</p>
+  </div>
+</section>
 
 <form class="card search" [formGroup]="form" (ngSubmit)="search()">
   <div class="grid">
@@ -82,6 +88,7 @@
 <div class="results">
   @for (f of flights(); track f._id) {
     <article class="card flight">
+      <img class="thumb" [src]="scene(f.departure_time)" alt="" loading="lazy" />
       <header>
         <span class="number">{{ f.flight_number }}</span>
         <span class="status" [ngClass]="'status-' + f.status">{{ f.status }}</span>

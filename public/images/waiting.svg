@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-label="">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcd8"/><stop offset="1" stop-color="#fde7d8"/></linearGradient>
+  </defs>
+  <rect width="900" height="220" fill="#dff3f1"/>
+  <!-- big window -->
+  <rect x="470" y="20" width="400" height="150" rx="10" fill="url(#sky)" stroke="#0b4f55" stroke-width="6"/>
+  <line x1="603" y1="20" x2="603" y2="170" stroke="#0b4f55" stroke-width="5"/>
+  <line x1="737" y1="20" x2="737" y2="170" stroke="#0b4f55" stroke-width="5"/>
+  <circle cx="800" cy="62" r="22" fill="#ffd27a"/>
+  <ellipse cx="540" cy="60" rx="38" ry="12" fill="#fff" opacity=".9"/>
+  <ellipse cx="570" cy="52" rx="26" ry="10" fill="#fff" opacity=".9"/>
+  <rect x="476" y="140" width="388" height="24" fill="#8fa9ab"/>
+  <!-- plane at gate -->
+  <g transform="translate(600 105)">
+    <ellipse cx="60" cy="14" rx="85" ry="16" fill="#fff"/>
+    <path d="M85 14 L130 0 L120 20 Z" fill="#ff6b5e"/>
+    <path d="M40 14 L10 -22 L30 -22 L66 14 Z" fill="#0b6670"/>
+    <circle cx="-8" cy="10" r="3" fill="#0b4f55"/><circle cx="2" cy="10" r="3" fill="#0b4f55"/><circle cx="12" cy="10" r="3" fill="#0b4f55"/>
+  </g>
+  <!-- floor -->
+  <rect y="170" width="900" height="50" fill="#0b4f55"/>
+  <!-- bench -->
+  <rect x="120" y="128" width="260" height="14" rx="5" fill="#ff6b5e"/>
+  <rect x="140" y="142" width="8" height="30" fill="#073b40"/><rect x="352" y="142" width="8" height="30" fill="#073b40"/>
+  <!-- lady -->
+  <g>
+    <rect x="215" y="62" width="46" height="66" rx="16" fill="#ff6b5e"/>
+    <rect x="212" y="120" width="52" height="14" rx="5" fill="#073b40"/>
+    <rect x="225" y="128" width="12" height="40" rx="5" fill="#f2c6a0"/>
+    <rect x="243" y="128" width="12" height="40" rx="5" fill="#f2c6a0"/>
+    <rect x="222" y="164" width="18" height="8" rx="3" fill="#073b40"/>
+    <rect x="240" y="164" width="18" height="8" rx="3" fill="#073b40"/>
+    <circle cx="238" cy="46" r="20" fill="#f2c6a0"/>
+    <path d="M216 44 Q216 22 240 24 Q262 26 260 48 Q252 34 238 36 Q224 36 216 44 Z" fill="#3a2418"/>
+    <path d="M218 44 Q210 70 222 88 L226 60 Z" fill="#3a2418"/>
+    <rect x="254" y="70" width="12" height="40" rx="6" fill="#f2c6a0" transform="rotate(-25 258 70)"/>
+    <!-- phone/ticket -->
+    <rect x="262" y="92" width="14" height="20" rx="2" fill="#fff" transform="rotate(-10 262 92)"/>
+  </g>
+  <!-- suitcase -->
+  <rect x="290" y="132" width="44" height="38" rx="6" fill="#0b6670"/>
+  <rect x="304" y="122" width="16" height="10" rx="3" fill="none" stroke="#073b40" stroke-width="3"/>
+  <circle cx="300" cy="173" r="4" fill="#073b40"/><circle cx="324" cy="173" r="4" fill="#073b40"/>
+  <!-- sign -->
+  <rect x="40" y="26" width="150" height="40" rx="6" fill="#073b40"/>
+  <text x="115" y="52" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">GATE 12 &#9992;</text>
+</svg>

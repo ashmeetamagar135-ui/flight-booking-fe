@@ -1,14 +1,16 @@
 /* Global styles shared by every page. */
 :root {
-  --navy: #14213d;
-  --accent: #fca311;
-  --bg: #f4f6fb;
+  --navy: #0b4f55;
+  --accent: #ff6b5e;
+  --bg: #eef7f6;
   --card: #ffffff;
-  --text: #1b2333;
-  --muted: #5b6577;
-  --border: #d5dbe8;
+  --text: #14282b;
+  --muted: #4f6568;
+  --border: #cfe2e0;
   --danger: #b42318;
   --focus: #1d4ed8;
+  --teal: #0b6670;
+  --teal-soft: #dff3f1;
 }
 
 * {
@@ -28,7 +30,7 @@ h1 {
 }
 
 a {
-  color: #1d4ed8;
+  color: var(--teal);
 }
 
 .container {
@@ -129,9 +131,9 @@ textarea {
   border-radius: 8px;
 }
 .notice {
-  background: #e7f0ff;
-  color: #1c3d7a;
-  border: 1px solid #b9d0f7;
+  background: var(--teal-soft);
+  color: var(--navy);
+  border: 1px solid #a8d9d4;
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
 }
@@ -154,4 +156,12 @@ textarea {
 }
 .skip-link:focus {
   left: 0.5rem;
+}
+
+/* Decorative pictures (alt text is empty on purpose: they carry no information). */
+.banner-img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }

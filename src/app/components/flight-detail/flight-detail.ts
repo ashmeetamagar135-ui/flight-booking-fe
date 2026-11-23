@@ -10,6 +10,14 @@ import { FlightService } from '../../services/flight.service';
 import { DurationPipe } from '../../pipes/duration.pipe';
 import { Reviews } from '../reviews/reviews';
 import { cardNeedsLast4 } from '../../services/form-validators';
+import { sceneFor } from '../../services/scene';
+
+/** One line of the seat map. */
+interface SeatRow {
+  label: string;
+  seats: Seat[];
+  section: string;
+}
 
 @Component({
   selector: 'app-flight-detail',
@@ -42,12 +50,21 @@ export class FlightDetail implements OnInit {
     { validators: cardNeedsLast4 },
   );
 
-  /** The seats split into rows of 6 for the seat map. */
-  rows = computed<Seat[][]>(() => {
+  /** The seats split into rows of 6 for the seat map. Each row knows its row
+   *  number and, for the first row of a cabin, the cabin name ("business"). */
+  rows = computed<SeatRow[]>(() => {
     const seats = this.flight()?.seats ?? [];
-    const rows: Seat[][] = [];
+    const rows: SeatRow[] = [];
+    let lastClass = '';
     for (let i = 0; i < seats.length; i += 6) {
-      rows.push(seats.slice(i, i + 6));
+      const chunk = seats.slice(i, i + 6);
+      const cabin = chunk[0].class;
+      rows.push({
+        label: chunk[0].seat_number.replace(/[A-Za-z]+$/, ''),
+        seats: chunk,
+        section: cabin !== lastClass ? cabin : '',
+      });
+      lastClass = cabin;
     }
     return rows;
   });
@@ -69,6 +86,10 @@ export class FlightDetail implements OnInit {
     }
     return '';
   });
+
+  scene(departure: string): string {
+    return sceneFor(departure);
+  }
 
   ngOnInit(): void {
     this.loadFlight();

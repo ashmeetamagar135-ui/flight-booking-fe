@@ -9,24 +9,46 @@
 }
 
 @if (flight(); as f) {
-  <section class="card head">
-    <div class="top">
-      <h1>{{ f.departure_city }} &rarr; {{ f.arrival_city }}</h1>
-      <span class="status" [ngClass]="'status-' + f.status">{{ f.status }}</span>
+  <h1 class="sr-only">
+    Flight {{ f.flight_number }} from {{ f.departure_city }} to {{ f.arrival_city }}
+  </h1>
+
+  <section class="card trip">
+    <img class="scene" [src]="scene(f.departure_time)" alt="" />
+
+    <div class="route">
+      <div class="end">
+        <span class="label">Departs</span>
+        <strong class="city">{{ f.departure_city }}</strong>
+        <span class="time">{{ f.departure_time | date: 'HH:mm' : 'UTC' }}</span>
+        <span class="day">{{ f.departure_time | date: 'EEE d MMM y' : 'UTC' }}</span>
+      </div>
+
+      <div class="path" aria-hidden="true">
+        <span class="dur">{{ f.departure_time | duration: f.arrival_time }}</span>
+        <div class="line"><span class="dot"></span><span class="jet">&#9992;</span><span class="dot"></span></div>
+        <span class="fno">{{ f.flight_number }}</span>
+      </div>
+
+      <div class="end right">
+        <span class="label">Arrives</span>
+        <strong class="city">{{ f.arrival_city }}</strong>
+        <span class="time">{{ f.arrival_time | date: 'HH:mm' : 'UTC' }}</span>
+        <span class="day">{{ f.arrival_time | date: 'EEE d MMM y' : 'UTC' }}</span>
+      </div>
     </div>
-    <p class="meta">
-      <strong>{{ f.flight_number }}</strong> &middot;
-      Departs {{ f.departure_time | date: 'EEE d MMM y, HH:mm' : 'UTC' }} &middot;
-      Arrives {{ f.arrival_time | date: 'EEE d MMM y, HH:mm' : 'UTC' }}
-      <small>(UTC)</small> &middot;
-      {{ f.departure_time | duration: f.arrival_time }}
-    </p>
-    <p class="price">{{ f.ticket_price | currency: 'GBP' }}
-      <small>per seat &middot; {{ f.available_seats }} seats left</small></p>
+
+    <ul class="facts">
+      <li><span>Status</span>
+        <strong class="status" [ngClass]="'status-' + f.status">{{ f.status }}</strong></li>
+      <li><span>Price per seat</span><strong>{{ f.ticket_price | currency: 'GBP' }}</strong></li>
+      <li><span>Seats left</span><strong>{{ f.available_seats }}</strong></li>
+      <li><span>Times shown in</span><strong>UTC</strong></li>
+    </ul>
   </section>
 
   <div class="layout">
-    <section class="card">
+    <section class="card seatcard">
       <h2>Choose your seat</h2>
 
       <ul class="legend">
@@ -36,10 +58,23 @@
         <li><span class="swatch biz"></span> Business</li>
       </ul>
 
-      <div class="plane" role="group" aria-label="Seat map">
+      <div class="fuselage" role="group" aria-label="Seat map">
+        <div class="nose" aria-hidden="true">&#9992; Front of plane</div>
+
+        <div class="cols" aria-hidden="true">
+          <span></span><span>A</span><span>B</span><span>C</span><span></span><span>D</span><span>E</span><span>F</span>
+        </div>
+
         @for (row of rows(); track $index) {
+          @if (row.section) {
+            <div class="section-label">{{ row.section }} class</div>
+          }
           <div class="seat-row">
-            @for (s of row; track s.seat_id) {
+            <span class="rowno" aria-hidden="true">{{ row.label }}</span>
+            @for (s of row.seats; track s.seat_id) {
+              @if ($index === 3) {
+                <span class="aisle" aria-hidden="true"></span>
+              }
               <button
                 type="button"
                 class="seat"
@@ -60,6 +95,19 @@
 
     <aside class="card panel" aria-live="polite">
       <h2>Your booking</h2>
+
+      <ol class="steps" aria-label="Booking steps">
+        <li [class.on]="step() === 'select'" [class.done]="step() !== 'select'">1 Seat</li>
+        <li [class.on]="step() === 'pay'" [class.done]="step() === 'done'">2 Pay</li>
+        <li [class.on]="step() === 'done'">3 Done</li>
+      </ol>
+
+      <dl class="summary">
+        <div><dt>Route</dt><dd>{{ f.departure_city }} &rarr; {{ f.arrival_city }}</dd></div>
+        <div><dt>Departs</dt><dd>{{ f.departure_time | date: 'd MMM, HH:mm' : 'UTC' }}</dd></div>
+        <div><dt>Seat</dt><dd>{{ selected() ?? 'not chosen yet' }}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ f.ticket_price | currency: 'GBP' }}</dd></div>
+      </dl>
 
       @if (blockReason()) {
         <p class="notice">{{ blockReason() }}</p>

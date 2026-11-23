@@ -6,6 +6,7 @@ import { Flight, FlightFilters } from '../../models/models';
 import { FlightService } from '../../services/flight.service';
 import { errorMessage } from '../../services/api-error';
 import { DurationPipe } from '../../pipes/duration.pipe';
+import { sceneFor } from '../../services/scene';
 
 @Component({
   selector: 'app-flights',
@@ -53,6 +54,11 @@ export class Flights implements OnInit {
     }
     return numbers;
   });
+
+  /** Picture for a flight card (depends on the departure time). */
+  scene(departure: string): string {
+    return sceneFor(departure);
+  }
 
   ngOnInit(): void {
     // Links such as /flights?from=London (from the Airports page) pre-fill the search.

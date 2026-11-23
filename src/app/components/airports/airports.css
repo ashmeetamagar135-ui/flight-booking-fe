@@ -74,3 +74,8 @@ h2 {
   align-items: center;
   margin-top: 1rem;
 }
+
+.banner {
+  height: 130px;
+  margin-bottom: 1rem;
+}
