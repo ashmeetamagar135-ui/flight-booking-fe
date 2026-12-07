@@ -1,0 +1,2361 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>flight-booking-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">flight-booking-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  FlightDetail</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/flight-detail/flight-detail.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>View &amp; book page: flight info, seat map, payment and reviews.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-flight-detail</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/NgClass" target="_blank" >NgClass</a></code>
+</div>
+                        <div>        <code><a href="../components/Reviews.html" target="_self" >Reviews</a></code>
+</div>
+                        <div>    <code>DurationPipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./flight-detail.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./flight-detail.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./flight-detail.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/NgClass" target="_blank" >NgClass</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/Reviews.html" target="_self" >Reviews</a></code>
+                                </li>
+                                <li>
+                                        <code>DurationPipe</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#amount" >amount</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#blockReason" >blockReason</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#bookError" >bookError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#bookings" >bookings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#busy" >busy</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#flight" >flight</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#flightService" >flightService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#payForm" >payForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#reservationId" >reservationId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#rows" >rows</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selected" >selected</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#step" >step</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#book" >book</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadFlight" >loadFlight</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#pay" >pay</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#payLater" >payLater</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#scene" >scene</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#selectSeat" >selectSeat</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="book"></a>
+                    <span class="name">
+                        <span ><b>book</b></span>
+                        <a href="#book"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>book()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="144"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:144</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadFlight"></a>
+                    <span class="name">
+                        <span ><b>loadFlight</b></span>
+                        <a href="#loadFlight"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadFlight()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>GET /flights/<id>.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Load the flight when the page opens.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pay"></a>
+                    <span class="name">
+                        <span ><b>pay</b></span>
+                        <a href="#pay"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>pay()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>POST /payments</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="payLater"></a>
+                    <span class="name">
+                        <span ><b>payLater</b></span>
+                        <a href="#payLater"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>payLater()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="195"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:195</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Skip payment; the booking stays unpaid.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="scene"></a>
+                    <span class="name">
+                        <span ><b>scene</b></span>
+                        <a href="#scene"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>scene(departure: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Picture for the page header.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>departure</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectSeat"></a>
+                    <span class="name">
+                        <span ><b>selectSeat</b></span>
+                        <a href="#selectSeat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectSeat(seatNumber: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Remember the chosen seat.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>seatNumber</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="amount"></a>
+                    <span class="name">
+                        <span ><b>amount</b></span>
+                        <a href="#amount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Price of the new reservation.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Login state used by the template.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="blockReason"></a>
+                    <span class="name">
+                        <span ><b>blockReason</b></span>
+                        <a href="#blockReason"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const f &#x3D; this.flight();
+    if (!f) {
+      return &#x27;&#x27;;
+    }
+    if (f.status &#x3D;&#x3D;&#x3D; &#x27;cancelled&#x27;) {
+      return &#x27;This flight has been cancelled.&#x27;;
+    }
+    if (Date.parse(f.departure_time) &lt;&#x3D; Date.now()) {
+      return &#x27;This flight has already departed.&#x27;;
+    }
+    if (f.available_seats &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;This flight is sold out.&#x27;;
+    }
+    return &#x27;&#x27;;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:89</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Why this flight cannot be booked (empty text = it can be booked).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bookError"></a>
+                    <span class="name">
+                        <span ><b>bookError</b></span>
+                        <a href="#bookError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:61</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error text for the booking steps.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bookings"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>bookings</b></span>
+                        <a href="#bookings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(BookingService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Books and pays.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="busy"></a>
+                    <span class="name">
+                        <span ><b>busy</b></span>
+                        <a href="#busy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while a request is running.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error text for the page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(NonNullableFormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Builds the payment form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="flight"></a>
+                    <span class="name">
+                        <span ><b>flight</b></span>
+                        <a href="#flight"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Flight | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The flight being shown.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="flightService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>flightService</b></span>
+                        <a href="#flightService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FlightService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:35</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Loads the flight.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(true)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while the flight loads.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="payForm"></a>
+                    <span class="name">
+                        <span ><b>payForm</b></span>
+                        <a href="#payForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.group(
+    { method: &#x27;card&#x27; as PaymentMethod, card_last4: &#x27;&#x27; },
+    { validators: cardNeedsLast4 },
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Payment method and card digits.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reservationId"></a>
+                    <span class="name">
+                        <span ><b>reservationId</b></span>
+                        <a href="#reservationId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:55</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Id of the new reservation.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reads the flight id from the address.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Used to move to another page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rows"></a>
+                    <span class="name">
+                        <span ><b>rows</b></span>
+                        <a href="#rows"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed&lt;SeatRow[]&gt;(() &#x3D;&gt; {
+    const seats &#x3D; this.flight()?.seats ?? [];
+    const rows: SeatRow[] &#x3D; [];
+    let lastClass &#x3D; &#x27;&#x27;;
+    for (let i &#x3D; 0; i &lt; seats.length; i +&#x3D; 6) {
+      const chunk &#x3D; seats.slice(i, i + 6);
+      const cabin &#x3D; chunk[0].class;
+      rows.push({
+        label: chunk[0].seat_number.replace(/[A-Za-z]+$/, &#x27;&#x27;),
+        seats: chunk,
+        section: cabin !&#x3D;&#x3D; lastClass ? cabin : &#x27;&#x27;,
+      });
+      lastClass &#x3D; cabin;
+    }
+    return rows;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:71</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The seats split into rows of 6 for the seat map. Each row knows its row
+ number and, for the first row of a cabin, the cabin name (&quot;business&quot;).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selected"></a>
+                    <span class="name">
+                        <span ><b>selected</b></span>
+                        <a href="#selected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Seat the user has picked.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="step"></a>
+                    <span class="name">
+                        <span ><b>step</b></span>
+                        <a href="#step"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;&#x27;select&#x27; | &#x27;pay&#x27; | &#x27;done&#x27;&gt;(&#x27;select&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/flight-detail/flight-detail.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking happens in 3 steps: choose a seat, pay, done.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CurrencyPipe, DatePipe, NgClass } from &#x27;@angular/common&#x27;;
+import { Component, OnInit, computed, inject, signal } from &#x27;@angular/core&#x27;;
+import { NonNullableFormBuilder, ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { Flight, PaymentMethod, Seat } from &#x27;../../models/models&#x27;;
+import { errorMessage } from &#x27;../../services/api-error&#x27;;
+import { AuthService } from &#x27;../../services/auth.service&#x27;;
+import { BookingService } from &#x27;../../services/booking.service&#x27;;
+import { FlightService } from &#x27;../../services/flight.service&#x27;;
+import { DurationPipe } from &#x27;../../pipes/duration.pipe&#x27;;
+import { Reviews } from &#x27;../reviews/reviews&#x27;;
+import { cardNeedsLast4 } from &#x27;../../services/form-validators&#x27;;
+import { pictureFor } from &#x27;../../services/scene&#x27;;
+
+/** One line of the seat map. */
+interface SeatRow {
+  label: string;
+  seats: Seat[];
+  section: string;
+}
+
+/** View &amp; book page: flight info, seat map, payment and reviews. */
+@Component({
+  selector: &#x27;app-flight-detail&#x27;,
+  imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe, NgClass, Reviews, DurationPipe],
+  templateUrl: &#x27;./flight-detail.html&#x27;,
+  styleUrl: &#x27;./flight-detail.css&#x27;,
+})
+export class FlightDetail implements OnInit {
+  /** Reads the flight id from the address. */
+  private route &#x3D; inject(ActivatedRoute);
+  /** Used to move to another page. */
+  private router &#x3D; inject(Router);
+  /** Loads the flight. */
+  private flightService &#x3D; inject(FlightService);
+  /** Books and pays. */
+  private bookings &#x3D; inject(BookingService);
+  /** Builds the payment form. */
+  private fb &#x3D; inject(NonNullableFormBuilder);
+  /** Login state used by the template. */
+  auth &#x3D; inject(AuthService);
+
+  /** The flight being shown. */
+  flight &#x3D; signal&lt;Flight | null&gt;(null);
+  /** True while the flight loads. */
+  loading &#x3D; signal(true);
+  /** Error text for the page. */
+  error &#x3D; signal(&#x27;&#x27;);
+
+  /** Booking happens in 3 steps: choose a seat, pay, done. */
+  step &#x3D; signal&lt;&#x27;select&#x27; | &#x27;pay&#x27; | &#x27;done&#x27;&gt;(&#x27;select&#x27;);
+  /** Seat the user has picked. */
+  selected &#x3D; signal&lt;string | null&gt;(null);
+  /** Id of the new reservation. */
+  reservationId &#x3D; signal&lt;string | null&gt;(null);
+  /** Price of the new reservation. */
+  amount &#x3D; signal(0);
+  /** True while a request is running. */
+  busy &#x3D; signal(false);
+  /** Error text for the booking steps. */
+  bookError &#x3D; signal(&#x27;&#x27;);
+
+  /** Payment method and card digits. */
+  payForm &#x3D; this.fb.group(
+    { method: &#x27;card&#x27; as PaymentMethod, card_last4: &#x27;&#x27; },
+    { validators: cardNeedsLast4 },
+  );
+
+  /** The seats split into rows of 6 for the seat map. Each row knows its row
+   *  number and, for the first row of a cabin, the cabin name (&quot;business&quot;). */
+  rows &#x3D; computed&lt;SeatRow[]&gt;(() &#x3D;&gt; {
+    const seats &#x3D; this.flight()?.seats ?? [];
+    const rows: SeatRow[] &#x3D; [];
+    let lastClass &#x3D; &#x27;&#x27;;
+    for (let i &#x3D; 0; i &lt; seats.length; i +&#x3D; 6) {
+      const chunk &#x3D; seats.slice(i, i + 6);
+      const cabin &#x3D; chunk[0].class;
+      rows.push({
+        label: chunk[0].seat_number.replace(/[A-Za-z]+$/, &#x27;&#x27;),
+        seats: chunk,
+        section: cabin !&#x3D;&#x3D; lastClass ? cabin : &#x27;&#x27;,
+      });
+      lastClass &#x3D; cabin;
+    }
+    return rows;
+  });
+
+  /** Why this flight cannot be booked (empty text &#x3D; it can be booked). */
+  blockReason &#x3D; computed(() &#x3D;&gt; {
+    const f &#x3D; this.flight();
+    if (!f) {
+      return &#x27;&#x27;;
+    }
+    if (f.status &#x3D;&#x3D;&#x3D; &#x27;cancelled&#x27;) {
+      return &#x27;This flight has been cancelled.&#x27;;
+    }
+    if (Date.parse(f.departure_time) &lt;&#x3D; Date.now()) {
+      return &#x27;This flight has already departed.&#x27;;
+    }
+    if (f.available_seats &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;This flight is sold out.&#x27;;
+    }
+    return &#x27;&#x27;;
+  });
+
+  /** Picture for the page header. */
+  scene(departure: string): string {
+    return pictureFor(departure);
+  }
+
+  /** Load the flight when the page opens. */
+  ngOnInit(): void {
+    this.loadFlight();
+  }
+
+  /** GET /flights/&lt;id&gt;. */
+  loadFlight(): void {
+    const id &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
+    if (!id) {
+      this.error.set(&#x27;No flight selected.&#x27;);
+      this.loading.set(false);
+      return;
+    }
+    this.flightService.getFlight(id).subscribe({
+      next: (f) &#x3D;&gt; {
+        this.flight.set(f);
+        this.loading.set(false);
+        this.error.set(&#x27;&#x27;);
+      },
+      error: (err) &#x3D;&gt; {
+        this.error.set(errorMessage(err));
+        this.loading.set(false);
+      },
+    });
+  }
+
+  /** Remember the chosen seat. */
+  selectSeat(seatNumber: string): void {
+    this.selected.set(this.selected() &#x3D;&#x3D;&#x3D; seatNumber ? null : seatNumber);
+    this.bookError.set(&#x27;&#x27;);
+  }
+
+  /** POST /reservations */
+  book(): void {
+    const f &#x3D; this.flight();
+    const seat &#x3D; this.selected();
+    if (!f || !seat) {
+      return;
+    }
+    this.busy.set(true);
+    this.bookError.set(&#x27;&#x27;);
+    this.bookings.create(f._id, seat).subscribe({
+      next: (res) &#x3D;&gt; {
+        this.busy.set(false);
+        this.reservationId.set(res.reservation_id);
+        this.amount.set(res.amount);
+        this.step.set(&#x27;pay&#x27;);
+        this.loadFlight(); // seat map now shows the seat as booked
+      },
+      error: (err) &#x3D;&gt; {
+        this.busy.set(false);
+        this.bookError.set(errorMessage(err));
+        this.selected.set(null);
+        this.loadFlight(); // someone else may have taken it: refresh the map
+      },
+    });
+  }
+
+  /** POST /payments */
+  pay(): void {
+    const id &#x3D; this.reservationId();
+    if (!id) {
+      return;
+    }
+    if (this.payForm.invalid) {
+      this.payForm.markAllAsTouched();
+      return;
+    }
+    const { method, card_last4 } &#x3D; this.payForm.getRawValue();
+    this.busy.set(true);
+    this.bookError.set(&#x27;&#x27;);
+    this.bookings.pay(id, method, card_last4).subscribe({
+      next: () &#x3D;&gt; {
+        this.busy.set(false);
+        this.step.set(&#x27;done&#x27;);
+      },
+      error: (err) &#x3D;&gt; {
+        this.busy.set(false);
+        this.bookError.set(errorMessage(err));
+      },
+    });
+  }
+
+  /** Skip payment; the booking stays unpaid. */
+  payLater(): void {
+    this.router.navigate([&#x27;/bookings&#x27;]);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;p class&#x3D;&quot;back&quot;&gt;&lt;a routerLink&#x3D;&quot;/flights&quot;&gt;&amp;larr; Back to all flights&lt;/a&gt;&lt;/p&gt;
+
+@if (loading()) {
+  &lt;p&gt;Loading flight...&lt;/p&gt;
+}
+
+@if (error()) {
+  &lt;p class&#x3D;&quot;alert&quot; role&#x3D;&quot;alert&quot;&gt;{{ error() }}&lt;/p&gt;
+}
+
+@if (flight(); as f) {
+  &lt;h1 class&#x3D;&quot;sr-only&quot;&gt;
+    Flight {{ f.flight_number }} from {{ f.departure_city }} to {{ f.arrival_city }}
+  &lt;/h1&gt;
+
+  &lt;section class&#x3D;&quot;card trip&quot;&gt;
+    &lt;img class&#x3D;&quot;scene&quot; [src]&#x3D;&quot;scene(f._id)&quot; alt&#x3D;&quot;&quot; /&gt;
+
+    &lt;div class&#x3D;&quot;route&quot;&gt;
+      &lt;div class&#x3D;&quot;end&quot;&gt;
+        &lt;span class&#x3D;&quot;label&quot;&gt;Departs&lt;/span&gt;
+        &lt;strong class&#x3D;&quot;city&quot;&gt;{{ f.departure_city }}&lt;/strong&gt;
+        &lt;span class&#x3D;&quot;time&quot;&gt;{{ f.departure_time | date: &#x27;HH:mm&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+        &lt;span class&#x3D;&quot;day&quot;&gt;{{ f.departure_time | date: &#x27;EEE d MMM y&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;path&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+        &lt;span class&#x3D;&quot;dur&quot;&gt;{{ f.departure_time | duration: f.arrival_time }}&lt;/span&gt;
+        &lt;div class&#x3D;&quot;line&quot;&gt;&lt;span class&#x3D;&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class&#x3D;&quot;jet&quot;&gt;&amp;#9992;&lt;/span&gt;&lt;span class&#x3D;&quot;dot&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;span class&#x3D;&quot;fno&quot;&gt;{{ f.flight_number }}&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;end right&quot;&gt;
+        &lt;span class&#x3D;&quot;label&quot;&gt;Arrives&lt;/span&gt;
+        &lt;strong class&#x3D;&quot;city&quot;&gt;{{ f.arrival_city }}&lt;/strong&gt;
+        &lt;span class&#x3D;&quot;time&quot;&gt;{{ f.arrival_time | date: &#x27;HH:mm&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+        &lt;span class&#x3D;&quot;day&quot;&gt;{{ f.arrival_time | date: &#x27;EEE d MMM y&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;ul class&#x3D;&quot;facts&quot;&gt;
+      &lt;li&gt;&lt;span&gt;Status&lt;/span&gt;
+        &lt;strong class&#x3D;&quot;status&quot; [ngClass]&#x3D;&quot;&#x27;status-&#x27; + f.status&quot;&gt;{{ f.status }}&lt;/strong&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span&gt;Price per seat&lt;/span&gt;&lt;strong&gt;{{ f.ticket_price | currency: &#x27;GBP&#x27; }}&lt;/strong&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span&gt;Seats left&lt;/span&gt;&lt;strong&gt;{{ f.available_seats }}&lt;/strong&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span&gt;Times shown in&lt;/span&gt;&lt;strong&gt;UTC&lt;/strong&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;div class&#x3D;&quot;layout&quot;&gt;
+    &lt;section class&#x3D;&quot;card seatcard&quot;&gt;
+      &lt;h2&gt;Choose your seat&lt;/h2&gt;
+
+      &lt;ul class&#x3D;&quot;legend&quot;&gt;
+        &lt;li&gt;&lt;span class&#x3D;&quot;swatch free&quot;&gt;&lt;/span&gt; Available&lt;/li&gt;
+        &lt;li&gt;&lt;span class&#x3D;&quot;swatch picked&quot;&gt;&lt;/span&gt; Your choice&lt;/li&gt;
+        &lt;li&gt;&lt;span class&#x3D;&quot;swatch taken&quot;&gt;&lt;/span&gt; Taken&lt;/li&gt;
+        &lt;li&gt;&lt;span class&#x3D;&quot;swatch biz&quot;&gt;&lt;/span&gt; Business&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;div class&#x3D;&quot;fuselage&quot; role&#x3D;&quot;group&quot; aria-label&#x3D;&quot;Seat map&quot;&gt;
+        &lt;div class&#x3D;&quot;nose&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&amp;#9992; Front of plane&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;cols&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+          &lt;span&gt;&lt;/span&gt;&lt;span&gt;A&lt;/span&gt;&lt;span&gt;B&lt;/span&gt;&lt;span&gt;C&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;D&lt;/span&gt;&lt;span&gt;E&lt;/span&gt;&lt;span&gt;F&lt;/span&gt;
+        &lt;/div&gt;
+
+        @for (row of rows(); track $index) {
+          @if (row.section) {
+            &lt;div class&#x3D;&quot;section-label&quot;&gt;{{ row.section }} class&lt;/div&gt;
+          }
+          &lt;div class&#x3D;&quot;seat-row&quot;&gt;
+            &lt;span class&#x3D;&quot;rowno&quot; aria-hidden&#x3D;&quot;true&quot;&gt;{{ row.label }}&lt;/span&gt;
+            @for (s of row.seats; track s.seat_id) {
+              @if ($index &#x3D;&#x3D;&#x3D; 3) {
+                &lt;span class&#x3D;&quot;aisle&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+              }
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                class&#x3D;&quot;seat&quot;
+                [class.business]&#x3D;&quot;s.class &#x3D;&#x3D;&#x3D; &#x27;business&#x27;&quot;
+                [class.taken]&#x3D;&quot;s.status !&#x3D;&#x3D; &#x27;available&#x27;&quot;
+                [class.picked]&#x3D;&quot;selected() &#x3D;&#x3D;&#x3D; s.seat_number&quot;
+                [disabled]&#x3D;&quot;s.status !&#x3D;&#x3D; &#x27;available&#x27; || step() !&#x3D;&#x3D; &#x27;select&#x27; || blockReason() !&#x3D;&#x3D; &#x27;&#x27;&quot;
+                [attr.aria-pressed]&#x3D;&quot;selected() &#x3D;&#x3D;&#x3D; s.seat_number&quot;
+                [attr.aria-label]&#x3D;&quot;&#x27;Seat &#x27; + s.seat_number + &#x27;, &#x27; + s.class + &#x27;, &#x27; + s.status&quot;
+                (click)&#x3D;&quot;selectSeat(s.seat_number)&quot;&gt;
+                {{ s.seat_number }}
+              &lt;/button&gt;
+            }
+          &lt;/div&gt;
+        }
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;aside class&#x3D;&quot;card panel&quot; aria-live&#x3D;&quot;polite&quot;&gt;
+      &lt;h2&gt;Your booking&lt;/h2&gt;
+
+      &lt;ol class&#x3D;&quot;steps&quot; aria-label&#x3D;&quot;Booking steps&quot;&gt;
+        &lt;li [class.on]&#x3D;&quot;step() &#x3D;&#x3D;&#x3D; &#x27;select&#x27;&quot; [class.done]&#x3D;&quot;step() !&#x3D;&#x3D; &#x27;select&#x27;&quot;&gt;1 Seat&lt;/li&gt;
+        &lt;li [class.on]&#x3D;&quot;step() &#x3D;&#x3D;&#x3D; &#x27;pay&#x27;&quot; [class.done]&#x3D;&quot;step() &#x3D;&#x3D;&#x3D; &#x27;done&#x27;&quot;&gt;2 Pay&lt;/li&gt;
+        &lt;li [class.on]&#x3D;&quot;step() &#x3D;&#x3D;&#x3D; &#x27;done&#x27;&quot;&gt;3 Done&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;dl class&#x3D;&quot;summary&quot;&gt;
+        &lt;div&gt;&lt;dt&gt;Route&lt;/dt&gt;&lt;dd&gt;{{ f.departure_city }} &amp;rarr; {{ f.arrival_city }}&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Departs&lt;/dt&gt;&lt;dd&gt;{{ f.departure_time | date: &#x27;d MMM, HH:mm&#x27; : &#x27;UTC&#x27; }}&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Seat&lt;/dt&gt;&lt;dd&gt;{{ selected() ?? &#x27;not chosen yet&#x27; }}&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;total&quot;&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;{{ f.ticket_price | currency: &#x27;GBP&#x27; }}&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+
+      @if (blockReason()) {
+        &lt;p class&#x3D;&quot;notice&quot;&gt;{{ blockReason() }}&lt;/p&gt;
+      } @else if (!auth.isLoggedIn()) {
+        &lt;p&gt;Please log in to book a seat on this flight.&lt;/p&gt;
+        &lt;a class&#x3D;&quot;btn btn-primary btn-block&quot;
+           routerLink&#x3D;&quot;/login&quot; [queryParams]&#x3D;&quot;{ returnUrl: &#x27;/flights/&#x27; + f._id }&quot;&gt;Log in to book&lt;/a&gt;
+      } @else {
+        @switch (step()) {
+          @case (&#x27;select&#x27;) {
+            @if (selected()) {
+              &lt;p&gt;Seat &lt;strong&gt;{{ selected() }}&lt;/strong&gt; &amp;middot;
+                {{ f.ticket_price | currency: &#x27;GBP&#x27; }}&lt;/p&gt;
+              &lt;button class&#x3D;&quot;btn btn-primary btn-block&quot; type&#x3D;&quot;button&quot;
+                      [disabled]&#x3D;&quot;busy()&quot; (click)&#x3D;&quot;book()&quot;&gt;
+                {{ busy() ? &#x27;Booking...&#x27; : &#x27;Book seat &#x27; + selected() }}
+              &lt;/button&gt;
+            } @else {
+              &lt;p&gt;Click a free seat on the map to select it.&lt;/p&gt;
+            }
+          }
+
+          @case (&#x27;pay&#x27;) {
+            &lt;p class&#x3D;&quot;notice&quot;&gt;Seat reserved. Total to pay:
+              &lt;strong&gt;{{ amount() | currency: &#x27;GBP&#x27; }}&lt;/strong&gt;&lt;/p&gt;
+
+            &lt;form [formGroup]&#x3D;&quot;payForm&quot; (ngSubmit)&#x3D;&quot;pay()&quot; novalidate&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label for&#x3D;&quot;method&quot;&gt;Payment method&lt;/label&gt;
+                &lt;select id&#x3D;&quot;method&quot; formControlName&#x3D;&quot;method&quot;&gt;
+                  &lt;option value&#x3D;&quot;card&quot;&gt;Card&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;paypal&quot;&gt;PayPal&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;bank_transfer&quot;&gt;Bank transfer&lt;/option&gt;
+                &lt;/select&gt;
+              &lt;/div&gt;
+
+              @if (payForm.controls.method.value &#x3D;&#x3D;&#x3D; &#x27;card&#x27;) {
+                &lt;div class&#x3D;&quot;field&quot;&gt;
+                  &lt;label for&#x3D;&quot;last4&quot;&gt;Last 4 digits of card&lt;/label&gt;
+                  &lt;input id&#x3D;&quot;last4&quot; type&#x3D;&quot;text&quot; inputmode&#x3D;&quot;numeric&quot; maxlength&#x3D;&quot;4&quot;
+                         formControlName&#x3D;&quot;card_last4&quot; /&gt;
+                  @if (payForm.touched &amp;&amp; payForm.hasError(&#x27;last4&#x27;)) {
+                    &lt;small class&#x3D;&quot;field-error&quot;&gt;Enter exactly 4 digits.&lt;/small&gt;
+                  }
+                &lt;/div&gt;
+              }
+
+              &lt;button class&#x3D;&quot;btn btn-primary btn-block&quot; type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;busy()&quot;&gt;
+                {{ busy() ? &#x27;Paying...&#x27; : &#x27;Pay now&#x27; }}
+              &lt;/button&gt;
+              &lt;button class&#x3D;&quot;btn btn-ghost btn-block&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;payLater()&quot;&gt;
+                Pay later (go to my bookings)
+              &lt;/button&gt;
+            &lt;/form&gt;
+          }
+
+          @case (&#x27;done&#x27;) {
+            &lt;p class&#x3D;&quot;success&quot; role&#x3D;&quot;status&quot;&gt;Payment successful. Your seat is confirmed.&lt;/p&gt;
+            &lt;a class&#x3D;&quot;btn btn-primary btn-block&quot; routerLink&#x3D;&quot;/bookings&quot;&gt;View my bookings&lt;/a&gt;
+          }
+        }
+      }
+
+      @if (bookError()) {
+        &lt;p class&#x3D;&quot;alert&quot; role&#x3D;&quot;alert&quot;&gt;{{ bookError() }}&lt;/p&gt;
+      }
+    &lt;/aside&gt;
+  &lt;/div&gt;
+
+  &lt;app-reviews [flightId]&#x3D;&quot;f._id&quot; /&gt;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./flight-detail.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.back {
+  margin: 1rem 0 0;
+}
+.status {
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+}
+.status-scheduled {
+  background: #dff5e6;
+  color: #17632f;
+}
+.status-delayed {
+  background: #fff0cc;
+  color: #8a5a00;
+}
+.status-cancelled {
+  background: #fde0e0;
+  color: #9b1c1c;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+h2 {
+  margin-top: 0;
+}
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+}
+.swatch.free {
+  background: #fff;
+}
+.swatch.picked {
+  background: var(--accent);
+}
+.swatch.taken {
+  background: #cfd8d8;
+}
+.swatch.biz {
+  background: #dff3f1;
+  border-color: #2a9d8f;
+}
+.seat.business {
+  background: var(--teal-soft);
+  border-color: #2a9d8f;
+}
+.seat.taken {
+  background: #cfd8d8;
+  color: #6b7f82;
+  cursor: not-allowed;
+}
+.seat.picked {
+  background: var(--accent);
+  border-color: #c2453a;
+  font-weight: 700;
+}
+.panel .btn-block + .btn-block {
+  margin-top: 0.5rem;
+}
+.success {
+  background: #dff5e6;
+  color: #17632f;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+}
+
+
+/* ---- trip header ---- */
+.trip {
+  padding: 0;
+  overflow: hidden;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+.route {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 220px) 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem 1.4rem 0.8rem;
+}
+.end {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.end.right {
+  text-align: right;
+}
+.label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.city {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.time {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.day {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.line::before,
+.line::after {
+  content: &#x27;&#x27;;
+  flex: 1;
+  border-top: 2px dashed var(--teal);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.jet {
+  color: var(--accent);
+  font-size: 1.5rem;
+  margin: 0 0.3rem;
+}
+.fno {
+  font-weight: 700;
+  color: var(--navy);
+}
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 1.4rem 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+.facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.facts span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.facts strong {
+  font-size: 1.15rem;
+}
+.facts .status {
+  align-self: flex-start;
+  font-size: 0.9rem;
+}
+@media (max-width: 600px) {
+  .route {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .end.right {
+    text-align: left;
+  }
+  .path {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* ---- seat map shaped like the inside of a plane ---- */
+.fuselage {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 120px 120px 24px 24px;
+  background: linear-gradient(#f7fcfb, #eef7f6);
+  max-height: 520px;
+  overflow-y: auto;
+}
+.nose {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 1.2rem 0 0.6rem;
+}
+.cols,
+.seat-row {
+  display: grid;
+  grid-template-columns: 28px repeat(3, 1fr) 22px repeat(3, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+}
+.cols {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+.seat-row {
+  margin-bottom: 0.35rem;
+}
+.rowno {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.section-label {
+  margin: 0.7rem 0 0.4rem;
+  padding: 0.15rem 0.6rem;
+  background: var(--teal-soft);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  text-align: center;
+}
+.seat {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 12px 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.seat:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px rgba(11, 79, 85, 0.25);
+}
+
+/* ---- booking panel ---- */
+.panel {
+  position: sticky;
+  top: 4.5rem;
+}
+.steps {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.steps li {
+  flex: 1;
+  text-align: center;
+  padding: 0.3rem 0.2rem;
+  border-radius: 999px;
+  background: #e1efee;
+  color: var(--muted);
+}
+.steps li.on {
+  background: var(--accent);
+  color: #1b1b1b;
+}
+.steps li.done {
+  background: var(--teal);
+  color: #fff;
+}
+.summary {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--teal-soft);
+  border-radius: 10px;
+}
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.2rem 0;
+}
+.summary dt {
+  color: var(--muted);
+}
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.summary .total {
+  border-top: 1px solid #a8d9d4;
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.scene { object-position: center 85%; }
+
+.scene { height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: center; }
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><p class="back"><a routerLink="/flights">&larr; Back to all flights</a></p>@if (loading()) {  <p>Loading flight...</p>}@if (error()) {  <p class="alert" role="alert">{{ error() }}</p>}@if (flight(); as f) {  <h1 class="sr-only">    Flight {{ f.flight_number }} from {{ f.departure_city }} to {{ f.arrival_city }}  </h1>  <section class="card trip">    <img class="scene" [src]="scene(f._id)" alt="" />    <div class="route">      <div class="end">        <span class="label">Departs</span>        <strong class="city">{{ f.departure_city }}</strong>        <span class="time">{{ f.departure_time | date: \'HH:mm\' : \'UTC\' }}</span>        <span class="day">{{ f.departure_time | date: \'EEE d MMM y\' : \'UTC\' }}</span>      </div>      <div class="path" aria-hidden="true">        <span class="dur">{{ f.departure_time | duration: f.arrival_time }}</span>        <div class="line"><span class="dot"></span><span class="jet">&#9992;</span><span class="dot"></span></div>        <span class="fno">{{ f.flight_number }}</span>      </div>      <div class="end right">        <span class="label">Arrives</span>        <strong class="city">{{ f.arrival_city }}</strong>        <span class="time">{{ f.arrival_time | date: \'HH:mm\' : \'UTC\' }}</span>        <span class="day">{{ f.arrival_time | date: \'EEE d MMM y\' : \'UTC\' }}</span>      </div>    </div>    <ul class="facts">      <li><span>Status</span>        <strong class="status" [ngClass]="\'status-\' + f.status">{{ f.status }}</strong></li>      <li><span>Price per seat</span><strong>{{ f.ticket_price | currency: \'GBP\' }}</strong></li>      <li><span>Seats left</span><strong>{{ f.available_seats }}</strong></li>      <li><span>Times shown in</span><strong>UTC</strong></li>    </ul>  </section>  <div class="layout">    <section class="card seatcard">      <h2>Choose your seat</h2>      <ul class="legend">        <li><span class="swatch free"></span> Available</li>        <li><span class="swatch picked"></span> Your choice</li>        <li><span class="swatch taken"></span> Taken</li>        <li><span class="swatch biz"></span> Business</li>      </ul>      <div class="fuselage" role="group" aria-label="Seat map">        <div class="nose" aria-hidden="true">&#9992; Front of plane</div>        <div class="cols" aria-hidden="true">          <span></span><span>A</span><span>B</span><span>C</span><span></span><span>D</span><span>E</span><span>F</span>        </div>        @for (row of rows(); track $index) {          @if (row.section) {            <div class="section-label">{{ row.section }} class</div>          }          <div class="seat-row">            <span class="rowno" aria-hidden="true">{{ row.label }}</span>            @for (s of row.seats; track s.seat_id) {              @if ($index === 3) {                <span class="aisle" aria-hidden="true"></span>              }              <button                type="button"                class="seat"                [class.business]="s.class === \'business\'"                [class.taken]="s.status !== \'available\'"                [class.picked]="selected() === s.seat_number"                [disabled]="s.status !== \'available\' || step() !== \'select\' || blockReason() !== \'\'"                [attr.aria-pressed]="selected() === s.seat_number"                [attr.aria-label]="\'Seat \' + s.seat_number + \', \' + s.class + \', \' + s.status"                (click)="selectSeat(s.seat_number)">                {{ s.seat_number }}              </button>            }          </div>        }      </div>    </section>    <aside class="card panel" aria-live="polite">      <h2>Your booking</h2>      <ol class="steps" aria-label="Booking steps">        <li [class.on]="step() === \'select\'" [class.done]="step() !== \'select\'">1 Seat</li>        <li [class.on]="step() === \'pay\'" [class.done]="step() === \'done\'">2 Pay</li>        <li [class.on]="step() === \'done\'">3 Done</li>      </ol>      <dl class="summary">        <div><dt>Route</dt><dd>{{ f.departure_city }} &rarr; {{ f.arrival_city }}</dd></div>        <div><dt>Departs</dt><dd>{{ f.departure_time | date: \'d MMM, HH:mm\' : \'UTC\' }}</dd></div>        <div><dt>Seat</dt><dd>{{ selected() ?? \'not chosen yet\' }}</dd></div>        <div class="total"><dt>Total</dt><dd>{{ f.ticket_price | currency: \'GBP\' }}</dd></div>      </dl>      @if (blockReason()) {        <p class="notice">{{ blockReason() }}</p>      } @else if (!auth.isLoggedIn()) {        <p>Please log in to book a seat on this flight.</p>        <a class="btn btn-primary btn-block"           routerLink="/login" [queryParams]="{ returnUrl: \'/flights/\' + f._id }">Log in to book</a>      } @else {        @switch (step()) {          @case (\'select\') {            @if (selected()) {              <p>Seat <strong>{{ selected() }}</strong> &middot;                {{ f.ticket_price | currency: \'GBP\' }}</p>              <button class="btn btn-primary btn-block" type="button"                      [disabled]="busy()" (click)="book()">                {{ busy() ? \'Booking...\' : \'Book seat \' + selected() }}              </button>            } @else {              <p>Click a free seat on the map to select it.</p>            }          }          @case (\'pay\') {            <p class="notice">Seat reserved. Total to pay:              <strong>{{ amount() | currency: \'GBP\' }}</strong></p>            <form [formGroup]="payForm" (ngSubmit)="pay()" novalidate>              <div class="field">                <label for="method">Payment method</label>                <select id="method" formControlName="method">                  <option value="card">Card</option>                  <option value="paypal">PayPal</option>                  <option value="bank_transfer">Bank transfer</option>                </select>              </div>              @if (payForm.controls.method.value === \'card\') {                <div class="field">                  <label for="last4">Last 4 digits of card</label>                  <input id="last4" type="text" inputmode="numeric" maxlength="4"                         formControlName="card_last4" />                  @if (payForm.touched && payForm.hasError(\'last4\')) {                    <small class="field-error">Enter exactly 4 digits.</small>                  }                </div>              }              <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">                {{ busy() ? \'Paying...\' : \'Pay now\' }}              </button>              <button class="btn btn-ghost btn-block" type="button" (click)="payLater()">                Pay later (go to my bookings)              </button>            </form>          }          @case (\'done\') {            <p class="success" role="status">Payment successful. Your seat is confirmed.</p>            <a class="btn btn-primary btn-block" routerLink="/bookings">View my bookings</a>          }        }      }      @if (bookError()) {        <p class="alert" role="alert">{{ bookError() }}</p>      }    </aside>  </div>  <app-reviews [flightId]="f._id" />}</div>'
+    var COMPONENTS = [{'name': 'AdminAnalytics', 'selector': 'app-admin-analytics'},{'name': 'AdminFlights', 'selector': 'app-admin-flights'},{'name': 'AirportMap', 'selector': 'app-airport-map'},{'name': 'Airports', 'selector': 'app-airports'},{'name': 'App', 'selector': 'app-root'},{'name': 'FlightDetail', 'selector': 'app-flight-detail'},{'name': 'FlightForm', 'selector': 'app-flight-form'},{'name': 'Flights', 'selector': 'app-flights'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyBookings', 'selector': 'app-my-bookings'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'Register', 'selector': 'app-register'},{'name': 'Reviews', 'selector': 'app-reviews'}];
+    var DIRECTIVES = [{'name': 'Autofocus', 'selector': '[appAutofocus]'}];
+    var ACTUAL_COMPONENT = {'name': 'FlightDetail'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'FlightDetail.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

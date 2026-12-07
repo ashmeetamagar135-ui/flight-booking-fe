@@ -1,0 +1,1890 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>flight-booking-fe documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">flight-booking-fe documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Flights</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/flights/flights.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Flight search page: filters, sorting, paging and flight cards.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-flights</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/NgClass" target="_blank" >NgClass</a></code>
+</div>
+                        <div>    <code>DurationPipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./flights.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./flights.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./flights.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/NgClass" target="_blank" >NgClass</a></code>
+                                </li>
+                                <li>
+                                        <code>DurationPipe</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cities" >cities</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#flights" >flights</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#flightService" >flightService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#page" >page</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#pageNumbers" >pageNumbers</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#pageSize" >pageSize</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#total" >total</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalPages" >totalPages</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#goTo" >goTo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#load" >load</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#reset" >reset</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#scene" >scene</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#search" >search</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#setPageSize" >setPageSize</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goTo"></a>
+                    <span class="name">
+                        <span ><b>goTo</b></span>
+                        <a href="#goTo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goTo(page: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Move to another page if it exists.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>page</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="load"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>load</b></span>
+                        <a href="#load"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>load()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>GET /flights with the filled-in filters.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Pre-fill the form from the address, load cities and flights.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reset"></a>
+                    <span class="name">
+                        <span ><b>reset</b></span>
+                        <a href="#reset"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>reset()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Clear all filters and search again.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="scene"></a>
+                    <span class="name">
+                        <span ><b>scene</b></span>
+                        <a href="#scene"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>scene(departure: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Picture for a flight card (depends on the departure time).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>departure</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="search"></a>
+                    <span class="name">
+                        <span ><b>search</b></span>
+                        <a href="#search"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>search()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Called by the Search button: always start again from page 1.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setPageSize"></a>
+                    <span class="name">
+                        <span ><b>setPageSize</b></span>
+                        <a href="#setPageSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setPageSize(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/components/flights/flights.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change the number of cards per page.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cities"></a>
+                    <span class="name">
+                        <span ><b>cities</b></span>
+                        <a href="#cities"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/flights/flights.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>City names for the search suggestions.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/flights/flights.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error text for the page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(NonNullableFormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/flights/flights.ts:20</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Builds the search form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="flights"></a>
+                    <span class="name">
+                        <span ><b>flights</b></span>
+                        <a href="#flights"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Flight[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/flights/flights.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Flights on the current page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="flightService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>flightService</b></span>
+                        <a href="#flightService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FlightService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/flights/flights.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Loads flights and airports.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.group({
+    from: &#x27;&#x27;,
+    to: &#x27;&#x27;,
+    date: &#x27;&#x27;,
+    min_price: &#x27;&#x27;,
+    max_price: &#x27;&#x27;,
+    sort: &#x27;departure&#x27; as &#x27;departure&#x27; | &#x27;price&#x27;,
+    order: &#x27;asc&#x27; as &#x27;asc&#x27; | &#x27;desc&#x27;,
+    available_only: false,
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/flights/flights.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/flights/flights.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while flights load.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="page"></a>
+                    <span class="name">
+                        <span ><b>page</b></span>
+                        <a href="#page"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(1)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/flights/flights.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current page number.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pageNumbers"></a>
+                    <span class="name">
+                        <span ><b>pageNumbers</b></span>
+                        <a href="#pageNumbers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const current &#x3D; this.page();
+    const last &#x3D; this.totalPages();
+    const start &#x3D; Math.max(1, current - 2);
+    const end &#x3D; Math.min(last, current + 2);
+    const numbers: number[] &#x3D; [];
+    for (let n &#x3D; start; n &lt;&#x3D; end; n++) {
+      numbers.push(n);
+    }
+    return numbers;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/flights/flights.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Page numbers to show: the current page and up to 2 either side.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pageSize"></a>
+                    <span class="name">
+                        <span ><b>pageSize</b></span>
+                        <a href="#pageSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(9)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/flights/flights.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Cards per page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/flights/flights.ts:24</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reads ?from= and ?to= from the address.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="total"></a>
+                    <span class="name">
+                        <span ><b>total</b></span>
+                        <a href="#total"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/flights/flights.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Total number of matching flights.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalPages"></a>
+                    <span class="name">
+                        <span ><b>totalPages</b></span>
+                        <a href="#totalPages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; Math.max(1, Math.ceil(this.total() / this.pageSize())))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/components/flights/flights.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of pages (at least 1).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CurrencyPipe, DatePipe, NgClass } from &#x27;@angular/common&#x27;;
+import { Component, OnInit, computed, inject, signal } from &#x27;@angular/core&#x27;;
+import { NonNullableFormBuilder, ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, RouterLink } from &#x27;@angular/router&#x27;;
+import { Flight, FlightFilters } from &#x27;../../models/models&#x27;;
+import { FlightService } from &#x27;../../services/flight.service&#x27;;
+import { errorMessage } from &#x27;../../services/api-error&#x27;;
+import { DurationPipe } from &#x27;../../pipes/duration.pipe&#x27;;
+import { pictureFor } from &#x27;../../services/scene&#x27;;
+
+/** Flight search page: filters, sorting, paging and flight cards. */
+@Component({
+  selector: &#x27;app-flights&#x27;,
+  imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe, NgClass, DurationPipe],
+  templateUrl: &#x27;./flights.html&#x27;,
+  styleUrl: &#x27;./flights.css&#x27;,
+})
+export class Flights implements OnInit {
+  /** Builds the search form. */
+  private fb &#x3D; inject(NonNullableFormBuilder);
+  /** Loads flights and airports. */
+  private flightService &#x3D; inject(FlightService);
+  /** Reads ?from&#x3D; and ?to&#x3D; from the address. */
+  private route &#x3D; inject(ActivatedRoute);
+
+  // The search form. Each control matches a query-string name in the API.
+  form &#x3D; this.fb.group({
+    from: &#x27;&#x27;,
+    to: &#x27;&#x27;,
+    date: &#x27;&#x27;,
+    min_price: &#x27;&#x27;,
+    max_price: &#x27;&#x27;,
+    sort: &#x27;departure&#x27; as &#x27;departure&#x27; | &#x27;price&#x27;,
+    order: &#x27;asc&#x27; as &#x27;asc&#x27; | &#x27;desc&#x27;,
+    available_only: false,
+  });
+
+  /** Flights on the current page. */
+  flights &#x3D; signal&lt;Flight[]&gt;([]);
+  /** Total number of matching flights. */
+  total &#x3D; signal(0);
+  /** Current page number. */
+  page &#x3D; signal(1);
+  /** Cards per page. */
+  pageSize &#x3D; signal(9);
+  /** True while flights load. */
+  loading &#x3D; signal(false);
+  /** Error text for the page. */
+  error &#x3D; signal(&#x27;&#x27;);
+  /** City names for the search suggestions. */
+  cities &#x3D; signal&lt;string[]&gt;([]);
+
+  /** Number of pages (at least 1). */
+  totalPages &#x3D; computed(() &#x3D;&gt; Math.max(1, Math.ceil(this.total() / this.pageSize())));
+
+  /** Page numbers to show: the current page and up to 2 either side. */
+  pageNumbers &#x3D; computed(() &#x3D;&gt; {
+    const current &#x3D; this.page();
+    const last &#x3D; this.totalPages();
+    const start &#x3D; Math.max(1, current - 2);
+    const end &#x3D; Math.min(last, current + 2);
+    const numbers: number[] &#x3D; [];
+    for (let n &#x3D; start; n &lt;&#x3D; end; n++) {
+      numbers.push(n);
+    }
+    return numbers;
+  });
+
+  /** Picture for a flight card (depends on the departure time). */
+  scene(departure: string): string {
+    return pictureFor(departure);
+  }
+
+  /** Pre-fill the form from the address, load cities and flights. */
+  ngOnInit(): void {
+    // Links such as /flights?from&#x3D;London (from the Airports page) pre-fill the search.
+    const query &#x3D; this.route.snapshot.queryParamMap;
+    this.form.patchValue({ from: query.get(&#x27;from&#x27;) ?? &#x27;&#x27;, to: query.get(&#x27;to&#x27;) ?? &#x27;&#x27; });
+    this.load();
+    // Fill the city suggestion lists from the airports collection.
+    this.flightService.getAirports().subscribe({
+      next: (res) &#x3D;&gt; {
+        const names &#x3D; new Set(res.results.map((a) &#x3D;&gt; a.city));
+        this.cities.set([...names].sort());
+      },
+      error: () &#x3D;&gt; this.cities.set([]),
+    });
+  }
+
+  /** Called by the Search button: always start again from page 1. */
+  search(): void {
+    this.page.set(1);
+    this.load();
+  }
+
+  /** Clear all filters and search again. */
+  reset(): void {
+    this.form.reset();
+    this.search();
+  }
+
+  /** Move to another page if it exists. */
+  goTo(page: number): void {
+    if (page &lt; 1 || page &gt; this.totalPages() || page &#x3D;&#x3D;&#x3D; this.page()) {
+      return;
+    }
+    this.page.set(page);
+    this.load();
+  }
+
+  /** Change the number of cards per page. */
+  setPageSize(value: string): void {
+    this.pageSize.set(Number(value));
+    this.search();
+  }
+
+  /** GET /flights with the filled-in filters. */
+  private load(): void {
+    this.loading.set(true);
+    this.error.set(&#x27;&#x27;);
+    const f &#x3D; this.form.getRawValue();
+    const filters: FlightFilters &#x3D; {
+      from: f.from.trim(),
+      to: f.to.trim(),
+      date: f.date,
+      min_price: f.min_price,
+      max_price: f.max_price,
+      sort: f.sort,
+      order: f.order,
+      available_only: f.available_only,
+    };
+    this.flightService.getFlights(filters, this.page(), this.pageSize()).subscribe({
+      next: (res) &#x3D;&gt; {
+        this.flights.set(res.results);
+        this.total.set(res.total);
+        this.loading.set(false);
+      },
+      error: (err) &#x3D;&gt; {
+        this.flights.set([]);
+        this.total.set(0);
+        this.error.set(errorMessage(err));
+        this.loading.set(false);
+      },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;hero&quot;&gt;
+  &lt;img class&#x3D;&quot;hero-img&quot; src&#x3D;&quot;images/hero.jpg&quot; alt&#x3D;&quot;&quot; /&gt;
+  &lt;div class&#x3D;&quot;hero-text&quot;&gt;
+    &lt;h1&gt;Find your next flight&lt;/h1&gt;
+    &lt;p&gt;Search, choose your seat and fly.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;form class&#x3D;&quot;card search&quot; [formGroup]&#x3D;&quot;form&quot; (ngSubmit)&#x3D;&quot;search()&quot;&gt;
+  &lt;div class&#x3D;&quot;grid&quot;&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;from&quot;&gt;From&lt;/label&gt;
+      &lt;input id&#x3D;&quot;from&quot; type&#x3D;&quot;text&quot; formControlName&#x3D;&quot;from&quot; list&#x3D;&quot;city-list&quot;
+             placeholder&#x3D;&quot;e.g. London&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;to&quot;&gt;To&lt;/label&gt;
+      &lt;input id&#x3D;&quot;to&quot; type&#x3D;&quot;text&quot; formControlName&#x3D;&quot;to&quot; list&#x3D;&quot;city-list&quot;
+             placeholder&#x3D;&quot;e.g. Paris&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;date&quot;&gt;Date&lt;/label&gt;
+      &lt;input id&#x3D;&quot;date&quot; type&#x3D;&quot;date&quot; formControlName&#x3D;&quot;date&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;min&quot;&gt;Min price&lt;/label&gt;
+      &lt;input id&#x3D;&quot;min&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; formControlName&#x3D;&quot;min_price&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;max&quot;&gt;Max price&lt;/label&gt;
+      &lt;input id&#x3D;&quot;max&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; formControlName&#x3D;&quot;max_price&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;sort&quot;&gt;Sort by&lt;/label&gt;
+      &lt;select id&#x3D;&quot;sort&quot; formControlName&#x3D;&quot;sort&quot;&gt;
+        &lt;option value&#x3D;&quot;departure&quot;&gt;Departure time&lt;/option&gt;
+        &lt;option value&#x3D;&quot;price&quot;&gt;Price&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field&quot;&gt;
+      &lt;label for&#x3D;&quot;order&quot;&gt;Order&lt;/label&gt;
+      &lt;select id&#x3D;&quot;order&quot; formControlName&#x3D;&quot;order&quot;&gt;
+        &lt;option value&#x3D;&quot;asc&quot;&gt;Low to high / earliest&lt;/option&gt;
+        &lt;option value&#x3D;&quot;desc&quot;&gt;High to low / latest&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;field check&quot;&gt;
+      &lt;label&gt;
+        &lt;input type&#x3D;&quot;checkbox&quot; formControlName&#x3D;&quot;available_only&quot; /&gt;
+        Only flights with free seats
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;datalist id&#x3D;&quot;city-list&quot;&gt;
+    @for (city of cities(); track city) {
+      &lt;option [value]&#x3D;&quot;city&quot;&gt;&lt;/option&gt;
+    }
+  &lt;/datalist&gt;
+
+  &lt;div class&#x3D;&quot;actions&quot;&gt;
+    &lt;button class&#x3D;&quot;btn btn-primary&quot; type&#x3D;&quot;submit&quot;&gt;Search&lt;/button&gt;
+    &lt;button class&#x3D;&quot;btn btn-ghost&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;reset()&quot;&gt;Clear filters&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+
+&lt;div class&#x3D;&quot;bar&quot; aria-live&#x3D;&quot;polite&quot;&gt;
+  @if (loading()) {
+    &lt;span&gt;Loading flights...&lt;/span&gt;
+  } @else if (!error()) {
+    &lt;span&gt;&lt;strong&gt;{{ total() }}&lt;/strong&gt; flights found&lt;/span&gt;
+  }
+  &lt;label class&#x3D;&quot;size&quot;&gt;
+    Per page
+    &lt;select #ps (change)&#x3D;&quot;setPageSize(ps.value)&quot; [value]&#x3D;&quot;pageSize()&quot;&gt;
+      &lt;option value&#x3D;&quot;6&quot;&gt;6&lt;/option&gt;
+      &lt;option value&#x3D;&quot;9&quot;&gt;9&lt;/option&gt;
+      &lt;option value&#x3D;&quot;12&quot;&gt;12&lt;/option&gt;
+      &lt;option value&#x3D;&quot;24&quot;&gt;24&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+
+@if (error()) {
+  &lt;p class&#x3D;&quot;alert&quot; role&#x3D;&quot;alert&quot;&gt;{{ error() }}&lt;/p&gt;
+}
+
+&lt;div class&#x3D;&quot;results&quot;&gt;
+  @for (f of flights(); track f._id) {
+    &lt;article class&#x3D;&quot;card flight&quot;&gt;
+      &lt;img class&#x3D;&quot;thumb&quot; [src]&#x3D;&quot;scene(f._id)&quot; alt&#x3D;&quot;&quot; loading&#x3D;&quot;lazy&quot; /&gt;
+      &lt;header&gt;
+        &lt;span class&#x3D;&quot;number&quot;&gt;{{ f.flight_number }}&lt;/span&gt;
+        &lt;span class&#x3D;&quot;status&quot; [ngClass]&#x3D;&quot;&#x27;status-&#x27; + f.status&quot;&gt;{{ f.status }}&lt;/span&gt;
+      &lt;/header&gt;
+
+      &lt;p class&#x3D;&quot;route&quot;&gt;{{ f.departure_city }} &lt;span aria-hidden&#x3D;&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;
+        &lt;span class&#x3D;&quot;sr-only&quot;&gt;to&lt;/span&gt; {{ f.arrival_city }}&lt;/p&gt;
+
+      &lt;p class&#x3D;&quot;time&quot;&gt;
+        &lt;span&gt;Departs {{ f.departure_time | date: &#x27;EEE d MMM y, HH:mm&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+        &lt;span&gt;Arrives {{ f.arrival_time | date: &#x27;EEE d MMM y, HH:mm&#x27; : &#x27;UTC&#x27; }}&lt;/span&gt;
+        &lt;span&gt;Duration {{ f.departure_time | duration: f.arrival_time }}&lt;/span&gt;
+        &lt;small&gt;(times in UTC)&lt;/small&gt;
+      &lt;/p&gt;
+
+      &lt;footer&gt;
+        &lt;span class&#x3D;&quot;price&quot;&gt;{{ f.ticket_price | currency: &#x27;GBP&#x27; }}&lt;/span&gt;
+        &lt;span class&#x3D;&quot;seats&quot; [class.low]&#x3D;&quot;f.available_seats &gt; 0 &amp;&amp; f.available_seats &lt;&#x3D; 5&quot;&gt;
+          @if (f.available_seats &#x3D;&#x3D;&#x3D; 0) {
+            Sold out
+          } @else {
+            {{ f.available_seats }} seats left
+          }
+        &lt;/span&gt;
+      &lt;/footer&gt;
+
+      &lt;a class&#x3D;&quot;btn btn-primary view&quot; [routerLink]&#x3D;&quot;[&#x27;/flights&#x27;, f._id]&quot;&gt;View &amp;amp; book&lt;/a&gt;
+    &lt;/article&gt;
+  } @empty {
+    @if (!loading() &amp;&amp; !error()) {
+      &lt;p class&#x3D;&quot;empty&quot;&gt;No flights match your search. Try clearing some filters.&lt;/p&gt;
+    }
+  }
+&lt;/div&gt;
+
+@if (totalPages() &gt; 1) {
+  &lt;nav class&#x3D;&quot;pager&quot; aria-label&#x3D;&quot;Pagination&quot;&gt;
+    &lt;button class&#x3D;&quot;btn btn-ghost&quot; type&#x3D;&quot;button&quot; [disabled]&#x3D;&quot;page() &#x3D;&#x3D;&#x3D; 1&quot;
+            (click)&#x3D;&quot;goTo(page() - 1)&quot;&gt;Previous&lt;/button&gt;
+
+    @for (n of pageNumbers(); track n) {
+      &lt;button class&#x3D;&quot;btn&quot; type&#x3D;&quot;button&quot; [class.btn-primary]&#x3D;&quot;n &#x3D;&#x3D;&#x3D; page()&quot;
+              [class.btn-ghost]&#x3D;&quot;n !&#x3D;&#x3D; page()&quot;
+              [attr.aria-current]&#x3D;&quot;n &#x3D;&#x3D;&#x3D; page() ? &#x27;page&#x27; : null&quot;
+              (click)&#x3D;&quot;goTo(n)&quot;&gt;{{ n }}&lt;/button&gt;
+    }
+
+    &lt;button class&#x3D;&quot;btn btn-ghost&quot; type&#x3D;&quot;button&quot; [disabled]&#x3D;&quot;page() &#x3D;&#x3D;&#x3D; totalPages()&quot;
+            (click)&#x3D;&quot;goTo(page() + 1)&quot;&gt;Next&lt;/button&gt;
+    &lt;span class&#x3D;&quot;of&quot;&gt;Page {{ page() }} of {{ totalPages() }}&lt;/span&gt;
+  &lt;/nav&gt;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./flights.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.search .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem 1rem;
+}
+.field.check {
+  display: flex;
+  align-items: flex-end;
+}
+.field.check label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 500;
+}
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.2rem 0 0.8rem;
+}
+.size select {
+  width: auto;
+  margin-left: 0.4rem;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+.flight header,
+.flight footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.number {
+  font-weight: 700;
+  color: var(--navy);
+}
+.route {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0.6rem 0;
+}
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 0.8rem;
+}
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.seats {
+  color: var(--muted);
+}
+.seats.low {
+  color: var(--danger);
+  font-weight: 600;
+}
+.status {
+  text-transform: capitalize;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+.status-scheduled {
+  background: #dff5e6;
+  color: #17632f;
+}
+.status-delayed {
+  background: #fff0cc;
+  color: #8a5a00;
+}
+.status-cancelled {
+  background: #fde0e0;
+  color: #9b1c1c;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 0;
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.of {
+  margin-left: 0.8rem;
+  color: var(--muted);
+}
+
+.view {
+  display: block;
+  text-align: center;
+  margin-top: 0.9rem;
+}
+
+.hero {
+  position: relative;
+  margin: 1rem 0;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 190px;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-text {
+  position: relative;
+  padding: 2rem 1.5rem;
+  max-width: 560px;
+}
+.hero-text h1 {
+  margin: 0 0 0.3rem;
+  color: var(--navy);
+  font-size: 2rem;
+}
+.hero-text p {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.thumb {
+  display: block;
+  width: calc(100% + 2.4rem);
+  height: 74px;
+  object-fit: cover;
+  margin: -1.1rem -1.2rem 0.8rem;
+  border-radius: 12px 12px 0 0;
+}
+
+.hero-img { object-position: center 32%; }
+
+.thumb { object-position: center 85%; }
+
+.thumb { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="hero">  <img class="hero-img" src="images/hero.jpg" alt="" />  <div class="hero-text">    <h1>Find your next flight</h1>    <p>Search, choose your seat and fly.</p>  </div></section><form class="card search" [formGroup]="form" (ngSubmit)="search()">  <div class="grid">    <div class="field">      <label for="from">From</label>      <input id="from" type="text" formControlName="from" list="city-list"             placeholder="e.g. London" />    </div>    <div class="field">      <label for="to">To</label>      <input id="to" type="text" formControlName="to" list="city-list"             placeholder="e.g. Paris" />    </div>    <div class="field">      <label for="date">Date</label>      <input id="date" type="date" formControlName="date" />    </div>    <div class="field">      <label for="min">Min price</label>      <input id="min" type="number" min="0" formControlName="min_price" />    </div>    <div class="field">      <label for="max">Max price</label>      <input id="max" type="number" min="0" formControlName="max_price" />    </div>    <div class="field">      <label for="sort">Sort by</label>      <select id="sort" formControlName="sort">        <option value="departure">Departure time</option>        <option value="price">Price</option>      </select>    </div>    <div class="field">      <label for="order">Order</label>      <select id="order" formControlName="order">        <option value="asc">Low to high / earliest</option>        <option value="desc">High to low / latest</option>      </select>    </div>    <div class="field check">      <label>        <input type="checkbox" formControlName="available_only" />        Only flights with free seats      </label>    </div>  </div>  <datalist id="city-list">    @for (city of cities(); track city) {      <option [value]="city"></option>    }  </datalist>  <div class="actions">    <button class="btn btn-primary" type="submit">Search</button>    <button class="btn btn-ghost" type="button" (click)="reset()">Clear filters</button>  </div></form><div class="bar" aria-live="polite">  @if (loading()) {    <span>Loading flights...</span>  } @else if (!error()) {    <span><strong>{{ total() }}</strong> flights found</span>  }  <label class="size">    Per page    <select #ps (change)="setPageSize(ps.value)" [value]="pageSize()">      <option value="6">6</option>      <option value="9">9</option>      <option value="12">12</option>      <option value="24">24</option>    </select>  </label></div>@if (error()) {  <p class="alert" role="alert">{{ error() }}</p>}<div class="results">  @for (f of flights(); track f._id) {    <article class="card flight">      <img class="thumb" [src]="scene(f._id)" alt="" loading="lazy" />      <header>        <span class="number">{{ f.flight_number }}</span>        <span class="status" [ngClass]="\'status-\' + f.status">{{ f.status }}</span>      </header>      <p class="route">{{ f.departure_city }} <span aria-hidden="true">&rarr;</span>        <span class="sr-only">to</span> {{ f.arrival_city }}</p>      <p class="time">        <span>Departs {{ f.departure_time | date: \'EEE d MMM y, HH:mm\' : \'UTC\' }}</span>        <span>Arrives {{ f.arrival_time | date: \'EEE d MMM y, HH:mm\' : \'UTC\' }}</span>        <span>Duration {{ f.departure_time | duration: f.arrival_time }}</span>        <small>(times in UTC)</small>      </p>      <footer>        <span class="price">{{ f.ticket_price | currency: \'GBP\' }}</span>        <span class="seats" [class.low]="f.available_seats > 0 && f.available_seats <= 5">          @if (f.available_seats === 0) {            Sold out          } @else {            {{ f.available_seats }} seats left          }        </span>      </footer>      <a class="btn btn-primary view" [routerLink]="[\'/flights\', f._id]">View &amp; book</a>    </article>  } @empty {    @if (!loading() && !error()) {      <p class="empty">No flights match your search. Try clearing some filters.</p>    }  }</div>@if (totalPages() > 1) {  <nav class="pager" aria-label="Pagination">    <button class="btn btn-ghost" type="button" [disabled]="page() === 1"            (click)="goTo(page() - 1)">Previous</button>    @for (n of pageNumbers(); track n) {      <button class="btn" type="button" [class.btn-primary]="n === page()"              [class.btn-ghost]="n !== page()"              [attr.aria-current]="n === page() ? \'page\' : null"              (click)="goTo(n)">{{ n }}</button>    }    <button class="btn btn-ghost" type="button" [disabled]="page() === totalPages()"            (click)="goTo(page() + 1)">Next</button>    <span class="of">Page {{ page() }} of {{ totalPages() }}</span>  </nav>}</div>'
+    var COMPONENTS = [{'name': 'AdminAnalytics', 'selector': 'app-admin-analytics'},{'name': 'AdminFlights', 'selector': 'app-admin-flights'},{'name': 'AirportMap', 'selector': 'app-airport-map'},{'name': 'Airports', 'selector': 'app-airports'},{'name': 'App', 'selector': 'app-root'},{'name': 'FlightDetail', 'selector': 'app-flight-detail'},{'name': 'FlightForm', 'selector': 'app-flight-form'},{'name': 'Flights', 'selector': 'app-flights'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyBookings', 'selector': 'app-my-bookings'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'Register', 'selector': 'app-register'},{'name': 'Reviews', 'selector': 'app-reviews'}];
+    var DIRECTIVES = [{'name': 'Autofocus', 'selector': '[appAutofocus]'}];
+    var ACTUAL_COMPONENT = {'name': 'Flights'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Flights.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

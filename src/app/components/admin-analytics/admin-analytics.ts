@@ -6,6 +6,7 @@ import { BookingTrends, OccupancyReport, RevenueReport } from '../../models/mode
 import { AdminService } from '../../services/admin.service';
 import { errorMessage } from '../../services/api-error';
 
+/** Admin reports page: bookings, revenue and occupancy. */
 @Component({
   selector: 'app-admin-analytics',
   imports: [ReactiveFormsModule, CurrencyPipe],
@@ -13,18 +14,26 @@ import { errorMessage } from '../../services/api-error';
   styleUrl: './admin-analytics.css',
 })
 export class AdminAnalytics implements OnInit {
+  /** Service that calls the report endpoints. */
   private admin = inject(AdminService);
+  /** Builds the date range form. */
   private fb = inject(NonNullableFormBuilder);
 
-  // Optional date range, sent as ?start= and ?end= to the reports.
+  /** Optional date range, sent as ?start= and ?end= to the reports. */
   range = this.fb.group({ start: '', end: '', order: 'desc' as 'asc' | 'desc' });
 
+  /** Bookings per month and top routes. */
   trends = signal<BookingTrends | null>(null);
+  /** Revenue report. */
   revenue = signal<RevenueReport | null>(null);
+  /** Occupancy report. */
   occupancy = signal<OccupancyReport | null>(null);
+  /** True while the reports load. */
   loading = signal(false);
+  /** Error text for the page. */
   error = signal('');
 
+  /** Load the reports when the page opens. */
   ngOnInit(): void {
     this.load();
   }

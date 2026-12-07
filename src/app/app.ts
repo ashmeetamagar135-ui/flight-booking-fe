@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
 
+/** Root component: shows the navbar and the page for the current route. */
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Navbar],

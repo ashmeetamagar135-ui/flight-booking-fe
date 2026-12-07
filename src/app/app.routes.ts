@@ -11,6 +11,7 @@ import { Register } from './components/register/register';
 import { adminGuard } from './guards/admin.guard';
 import { authGuard } from './guards/auth.guard';
 
+/** All page addresses of the app; guards protect the booking and admin pages. */
 export const routes: Routes = [
   { path: '', redirectTo: 'flights', pathMatch: 'full' },
   { path: 'flights', component: Flights, title: 'Find flights' },

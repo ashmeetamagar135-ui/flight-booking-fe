@@ -19,6 +19,7 @@ interface SeatRow {
   section: string;
 }
 
+/** View & book page: flight info, seat map, payment and reviews. */
 @Component({
   selector: 'app-flight-detail',
   imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe, NgClass, Reviews, DurationPipe],
@@ -26,25 +27,40 @@ interface SeatRow {
   styleUrl: './flight-detail.css',
 })
 export class FlightDetail implements OnInit {
+  /** Reads the flight id from the address. */
   private route = inject(ActivatedRoute);
+  /** Used to move to another page. */
   private router = inject(Router);
+  /** Loads the flight. */
   private flightService = inject(FlightService);
+  /** Books and pays. */
   private bookings = inject(BookingService);
+  /** Builds the payment form. */
   private fb = inject(NonNullableFormBuilder);
+  /** Login state used by the template. */
   auth = inject(AuthService);
 
+  /** The flight being shown. */
   flight = signal<Flight | null>(null);
+  /** True while the flight loads. */
   loading = signal(true);
+  /** Error text for the page. */
   error = signal('');
 
-  // Booking happens in 3 steps: choose a seat -> pay -> done.
+  /** Booking happens in 3 steps: choose a seat, pay, done. */
   step = signal<'select' | 'pay' | 'done'>('select');
+  /** Seat the user has picked. */
   selected = signal<string | null>(null);
+  /** Id of the new reservation. */
   reservationId = signal<string | null>(null);
+  /** Price of the new reservation. */
   amount = signal(0);
+  /** True while a request is running. */
   busy = signal(false);
+  /** Error text for the booking steps. */
   bookError = signal('');
 
+  /** Payment method and card digits. */
   payForm = this.fb.group(
     { method: 'card' as PaymentMethod, card_last4: '' },
     { validators: cardNeedsLast4 },
@@ -87,14 +103,17 @@ export class FlightDetail implements OnInit {
     return '';
   });
 
+  /** Picture for the page header. */
   scene(departure: string): string {
     return pictureFor(departure);
   }
 
+  /** Load the flight when the page opens. */
   ngOnInit(): void {
     this.loadFlight();
   }
 
+  /** GET /flights/<id>. */
   loadFlight(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
@@ -115,6 +134,7 @@ export class FlightDetail implements OnInit {
     });
   }
 
+  /** Remember the chosen seat. */
   selectSeat(seatNumber: string): void {
     this.selected.set(this.selected() === seatNumber ? null : seatNumber);
     this.bookError.set('');
@@ -171,6 +191,7 @@ export class FlightDetail implements OnInit {
     });
   }
 
+  /** Skip payment; the booking stays unpaid. */
   payLater(): void {
     this.router.navigate(['/bookings']);
   }

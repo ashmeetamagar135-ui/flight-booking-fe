@@ -54,7 +54,9 @@ import { AirportService } from '../../services/airport.service';
   encapsulation: ViewEncapsulation.None,
 })
 export class AirportMap implements OnDestroy {
+  /** Loads all airports for the pins. */
   private airportService = inject(AirportService);
+  /** The div element Leaflet draws into. */
   private box = viewChild.required<ElementRef<HTMLDivElement>>('box');
 
   /** The airport to zoom to (chosen from the lists). */
@@ -62,19 +64,26 @@ export class AirportMap implements OnDestroy {
   /** Fires when the user clicks a pin. */
   picked = output<Airport>();
 
+  /** Status text shown over the map. */
   message = signal('Loading map...');
 
+  /** The Leaflet library, loaded on demand. */
   private L: typeof Leaflet | undefined;
+  /** The Leaflet map object. */
   private map: Leaflet.Map | undefined;
+  /** Pins by airport id. */
   private markers = new Map<string, Leaflet.Marker>();
+  /** Id of the highlighted pin. */
   private active: string | undefined;
 
+  /** Build the map after the page exists and follow the selected airport. */
   constructor() {
     // Build the map once the page element exists.
     afterNextRender(() => void this.build());
     effect(() => this.focusOn(this.selected()));
   }
 
+  /** Load Leaflet, create the map and add the pins. */
   private async build(): Promise<void> {
     try {
       const mod = await import('leaflet');
@@ -101,6 +110,7 @@ export class AirportMap implements OnDestroy {
     });
   }
 
+  /** Put one pin on the map per airport. */
   private addPins(airports: Airport[]): void {
     const L = this.L;
     const map = this.map;
@@ -131,6 +141,7 @@ export class AirportMap implements OnDestroy {
     }
   }
 
+  /** Pin picture (bigger when active). */
   private icon(active: boolean): Leaflet.DivIcon {
     return this.L!.divIcon({
       className: active ? 'pin active' : 'pin',
@@ -141,6 +152,7 @@ export class AirportMap implements OnDestroy {
     });
   }
 
+  /** Zoom to an airport and highlight its pin. */
   private focusOn(a: Airport | null): void {
     if (!this.map) {
       return;
@@ -158,6 +170,7 @@ export class AirportMap implements OnDestroy {
     }
   }
 
+  /** Remove the map when the page closes. */
   ngOnDestroy(): void {
     this.map?.remove();
   }

@@ -5,7 +5,9 @@ import { catchError, finalize, of, tap } from 'rxjs';
 import { API_URL } from '../config';
 import { LoginResponse } from '../models/models';
 
+/** localStorage key that holds the JWT. */
 const TOKEN_KEY = 'fb_token';
+/** localStorage key that holds the user role. */
 const ROLE_KEY = 'fb_role';
 
 /** Reads/writes localStorage safely (it can be blocked in private windows). */
@@ -67,6 +69,7 @@ export class AuthService {
     return t ? (readPayload(t)?.sub ?? null) : null;
   }
 
+  /** POST /register - create a new passenger account. */
   register(name: string, email: string, password: string) {
     return this.http.post<{ message: string; user_id: string }>(
       `${API_URL}/auth/register`,
@@ -74,6 +77,7 @@ export class AuthService {
     );
   }
 
+  /** POST /login - on success stores the token and role. */
   login(email: string, password: string) {
     return this.http
       .post<LoginResponse>(`${API_URL}/auth/login`, { email, password })

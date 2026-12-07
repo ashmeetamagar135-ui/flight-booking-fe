@@ -7,6 +7,7 @@ import { AdminService } from '../../services/admin.service';
 import { errorMessage } from '../../services/api-error';
 import { FlightService } from '../../services/flight.service';
 
+/** Admin list of flights with search, paging, edit and delete. */
 @Component({
   selector: 'app-admin-flights',
   imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe],
@@ -14,27 +15,42 @@ import { FlightService } from '../../services/flight.service';
   styleUrl: './admin-flights.css',
 })
 export class AdminFlights implements OnInit {
+  /** Reads the flight list. */
   private flightService = inject(FlightService);
+  /** Deletes flights. */
   private admin = inject(AdminService);
+  /** Builds the search form. */
   private fb = inject(NonNullableFormBuilder);
 
+  /** From / to search form. */
   filter = this.fb.group({ from: '', to: '' });
 
+  /** Flights on the current page. */
   flights = signal<Flight[]>([]);
+  /** Total number of matching flights. */
   total = signal(0);
+  /** Current page number. */
   page = signal(1);
+  /** Rows per page. */
   pageSize = 10;
+  /** True while the list loads. */
   loading = signal(false);
+  /** Error text for the page. */
   error = signal('');
+  /** Success message, e.g. after a delete. */
   notice = signal('');
+  /** Id of the flight waiting for delete confirmation. */
   deleteId = signal<string | null>(null);
 
+  /** Number of pages (at least 1). */
   totalPages = computed(() => Math.max(1, Math.ceil(this.total() / this.pageSize)));
 
+  /** Load the first page when the page opens. */
   ngOnInit(): void {
     this.load();
   }
 
+  /** GET /flights for the current page and filter. */
   load(): void {
     this.loading.set(true);
     this.error.set('');
@@ -54,11 +70,13 @@ export class AdminFlights implements OnInit {
       });
   }
 
+  /** Search button: go back to page 1. */
   search(): void {
     this.page.set(1);
     this.load();
   }
 
+  /** Move to another page if it exists. */
   goTo(page: number): void {
     if (page < 1 || page > this.totalPages()) {
       return;

@@ -6,6 +6,7 @@ import { errorMessage } from '../../services/api-error';
 import { AuthService } from '../../services/auth.service';
 import { ReviewService } from '../../services/review.service';
 
+/** Reviews of one flight: list, filter, add, edit and delete. */
 @Component({
   selector: 'app-reviews',
   imports: [ReactiveFormsModule, DatePipe],
@@ -16,21 +17,34 @@ export class Reviews implements OnInit {
   /** The flight whose reviews are shown (given by the parent page). */
   flightId = input.required<string>();
 
+  /** Calls the review endpoints. */
   private reviewService = inject(ReviewService);
+  /** Builds the review form. */
   private fb = inject(NonNullableFormBuilder);
+  /** Login state used by the template. */
   auth = inject(AuthService);
 
+  /** Reviews on screen. */
   reviews = signal<Review[]>([]);
+  /** Average star rating. */
   average = signal<number | null>(null);
+  /** Minimum-stars filter. */
   minRating = signal('');
+  /** True while reviews load. */
   loading = signal(false);
+  /** True while a save or delete runs. */
   busy = signal(false);
+  /** Error text. */
   error = signal('');
+  /** Success message. */
   notice = signal('');
 
+  /** Id of the review being edited. */
   editingId = signal<string | null>(null);
+  /** Id of the review waiting for delete confirmation. */
   deleteId = signal<string | null>(null);
 
+  /** Rating and comment fields. */
   form = this.fb.group({
     rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],
     comment: ['', [Validators.required, Validators.maxLength(500)]],
@@ -45,10 +59,12 @@ export class Reviews implements OnInit {
       !this.reviews().some((r) => r.user_id === this.auth.userId()),
   );
 
+  /** Load the reviews when the component starts. */
   ngOnInit(): void {
     this.load();
   }
 
+  /** GET the reviews of the flight. */
   load(): void {
     this.loading.set(true);
     this.reviewService.list(this.flightId(), this.minRating()).subscribe({
@@ -64,20 +80,24 @@ export class Reviews implements OnInit {
     });
   }
 
+  /** Change the filter and reload. */
   setMinRating(value: string): void {
     this.minRating.set(value);
     this.editingId.set(null);
     this.load();
   }
 
+  /** True if the logged-in user wrote the review (or is admin). */
   canManage(r: Review): boolean {
     return r.user_id === this.auth.userId() || this.auth.isAdmin();
   }
 
+  /** Turns a rating into star characters. */
   stars(n: number): string {
     return '★'.repeat(n) + '☆'.repeat(5 - n);
   }
 
+  /** Put a review into the form for editing. */
   startEdit(r: Review): void {
     this.deleteId.set(null);
     this.notice.set('');
@@ -85,6 +105,7 @@ export class Reviews implements OnInit {
     this.editingId.set(r.review_id);
   }
 
+  /** Leave edit mode. */
   cancelEdit(): void {
     this.editingId.set(null);
     this.form.reset({ rating: 5, comment: '' });

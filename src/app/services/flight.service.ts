@@ -10,6 +10,7 @@ export function utc(value: string): string {
   return /Z$|[+-]\d\d:\d\d$/.test(value) ? value : value + 'Z';
 }
 
+/** Returns the flight with its times marked as UTC so the browser shows local time. */
 export function withUtcTimes(f: Flight): Flight {
   return { ...f, departure_time: utc(f.departure_time), arrival_time: utc(f.arrival_time) };
 }

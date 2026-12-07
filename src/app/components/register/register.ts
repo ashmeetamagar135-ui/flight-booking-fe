@@ -17,6 +17,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
   return password === confirm ? null : { mismatch: true };
 }
 
+/** Registration page. */
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink],
@@ -24,11 +25,14 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
   styleUrl: './register.css',
 })
 export class Register {
+  /** Builds the form. */
   private fb = inject(NonNullableFormBuilder);
+  /** Handles register and login calls. */
   private auth = inject(AuthService);
+  /** Used to move to another page. */
   private router = inject(Router);
 
-  // Same rules as the API: name >= 2 chars, valid email, password >= 8 chars.
+  /** Same rules as the API: name >= 2 chars, valid email, password >= 8 chars. */
   form = this.fb.group(
     {
       name: ['', [Validators.required, Validators.minLength(2)]],
@@ -39,9 +43,12 @@ export class Register {
     { validators: passwordsMatch },
   );
 
+  /** True while the request is running. */
   loading = signal(false);
+  /** Error text shown above the form. */
   error = signal('');
 
+  /** Check the form, create the account, then log in automatically. */
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

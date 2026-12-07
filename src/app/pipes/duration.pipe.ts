@@ -6,6 +6,7 @@ import { Pipe, PipeTransform } from '@angular/core';
  */
 @Pipe({ name: 'duration' })
 export class DurationPipe implements PipeTransform {
+  /** Returns the time between departure and arrival, or "" if the dates are invalid. */
   transform(departure: string, arrival: string): string {
     const ms = Date.parse(arrival) - Date.parse(departure);
     if (!Number.isFinite(ms) || ms <= 0) {

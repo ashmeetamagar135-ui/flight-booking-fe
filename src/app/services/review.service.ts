@@ -10,6 +10,7 @@ import { utc } from './flight.service';
 export class ReviewService {
   private http = inject(HttpClient);
 
+  /** Address of the reviews of one flight. */
   private url(flightId: string): string {
     return `${API_URL}/flights/${flightId}/reviews`;
   }

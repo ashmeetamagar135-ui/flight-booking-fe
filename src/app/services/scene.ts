@@ -17,6 +17,7 @@ export function sceneFor(iso: string): string {
   return 'images/scene-night.jpg';
 }
 
+/** The photos in public/images that flight cards can show. */
 const PICTURES = [
   'images/hero.jpg',
   'images/airports.jpg',

@@ -20,6 +20,7 @@ function arrivalAfterDeparture(group: AbstractControl): ValidationErrors | null 
   return dep && arr && arr <= dep ? { order: true } : null;
 }
 
+/** Admin form to add or edit a flight. */
 @Component({
   selector: 'app-flight-form',
   imports: [ReactiveFormsModule, RouterLink],
@@ -27,20 +28,30 @@ function arrivalAfterDeparture(group: AbstractControl): ValidationErrors | null 
   styleUrl: './flight-form.css',
 })
 export class FlightForm implements OnInit {
+  /** Builds the form. */
   private fb = inject(NonNullableFormBuilder);
+  /** Reads the flight id from the address. */
   private route = inject(ActivatedRoute);
+  /** Used to move to another page. */
   private router = inject(Router);
+  /** Saves the flight. */
   private admin = inject(AdminService);
+  /** Loads the flight being edited. */
   private flightService = inject(FlightService);
 
   /** Set when editing an existing flight; null when adding a new one. */
   flightId = this.route.snapshot.paramMap.get('id');
 
+  /** Airlines for the drop-down. */
   airlines = signal<Airline[]>([]);
+  /** True while data loads. */
   loading = signal(false);
+  /** True while the flight is saved. */
   saving = signal(false);
+  /** Error text. */
   error = signal('');
 
+  /** All flight fields with validators. */
   form = this.fb.group(
     {
       airline_id: ['', Validators.required],
@@ -56,6 +67,7 @@ export class FlightForm implements OnInit {
     { validators: arrivalAfterDeparture },
   );
 
+  /** Load airlines (and the flight when editing). */
   ngOnInit(): void {
     this.admin.getAirlines().subscribe({
       next: (list) => this.airlines.set(list),

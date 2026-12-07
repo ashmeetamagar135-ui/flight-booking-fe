@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { API_URL } from '../config';
 import { Airport, Page } from '../models/models';
 
+/** Airport calls: the paged list and the "near me" search. */
 @Injectable({ providedIn: 'root' })
 export class AirportService {
   private http = inject(HttpClient);

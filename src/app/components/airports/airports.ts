@@ -6,6 +6,7 @@ import { AirportMap } from '../airport-map/airport-map';
 import { AirportService } from '../../services/airport.service';
 import { errorMessage } from '../../services/api-error';
 
+/** Airports page: list, near-me search and map. */
 @Component({
   selector: 'app-airports',
   imports: [ReactiveFormsModule, RouterLink, AirportMap],
@@ -13,30 +14,42 @@ import { errorMessage } from '../../services/api-error';
   styleUrl: './airports.css',
 })
 export class Airports implements OnInit {
+  /** Calls the airport endpoints. */
   private airportService = inject(AirportService);
+  /** Builds the forms. */
   private fb = inject(NonNullableFormBuilder);
 
-  // ---- all airports (filter + pagination)
+  /** Country / city filter form. */
   filter = this.fb.group({ country: '', city: '' });
+  /** Airports on the current page. */
   airports = signal<Airport[]>([]);
+  /** Total number of matching airports. */
   total = signal(0);
+  /** Current page number. */
   page = signal(1);
+  /** Rows per page. */
   pageSize = 8;
+  /** True while airports load. */
   loading = signal(false);
+  /** Error text. */
   error = signal('');
+  /** Number of pages (at least 1). */
   totalPages = computed(() => Math.max(1, Math.ceil(this.total() / this.pageSize)));
 
-  // ---- airports near a point
+  /** Latitude, longitude and radius for the near-me search. */
   near = this.fb.group({
     lat: [51.47, [Validators.required, Validators.min(-90), Validators.max(90)]],
     lng: [-0.45, [Validators.required, Validators.min(-180), Validators.max(180)]],
     max_km: [500, [Validators.required, Validators.min(1), Validators.max(5000)]],
   });
+  /** Airports found near the point (null before a search). */
   nearby = signal<Airport[] | null>(null);
+  /** Error text for the near-me search. */
   nearError = signal('');
+  /** True while the browser looks up the position. */
   locating = signal(false);
 
-  // ---- map (OpenStreetMap, no key needed)
+  /** Airport chosen for the map. */
   selected = signal<Airport | null>(null);
 
   /** The airport's [lat, lng], or null if the API sent no usable coordinates. */
@@ -56,15 +69,18 @@ export class Airports implements OnInit {
       : 'https://www.openstreetmap.org/';
   });
 
+  /** Select an airport and scroll to the map. */
   showOnMap(a: Airport): void {
     this.selected.set(a);
     document.getElementById('airport-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /** Load the first page. */
   ngOnInit(): void {
     this.load();
   }
 
+  /** GET /airports for the current page and filter. */
   load(): void {
     this.loading.set(true);
     this.error.set('');
@@ -82,11 +98,13 @@ export class Airports implements OnInit {
     });
   }
 
+  /** Search button: go back to page 1. */
   search(): void {
     this.page.set(1);
     this.load();
   }
 
+  /** Move to another page if it exists. */
   goTo(page: number): void {
     if (page < 1 || page > this.totalPages()) {
       return;
@@ -119,6 +137,7 @@ export class Airports implements OnInit {
     );
   }
 
+  /** GET /airports/near for the typed coordinates. */
   findNear(): void {
     if (this.near.invalid) {
       this.near.markAllAsTouched();

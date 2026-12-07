@@ -8,6 +8,7 @@ import { errorMessage } from '../../services/api-error';
 import { DurationPipe } from '../../pipes/duration.pipe';
 import { pictureFor } from '../../services/scene';
 
+/** Flight search page: filters, sorting, paging and flight cards. */
 @Component({
   selector: 'app-flights',
   imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe, NgClass, DurationPipe],
@@ -15,8 +16,11 @@ import { pictureFor } from '../../services/scene';
   styleUrl: './flights.css',
 })
 export class Flights implements OnInit {
+  /** Builds the search form. */
   private fb = inject(NonNullableFormBuilder);
+  /** Loads flights and airports. */
   private flightService = inject(FlightService);
+  /** Reads ?from= and ?to= from the address. */
   private route = inject(ActivatedRoute);
 
   // The search form. Each control matches a query-string name in the API.
@@ -31,15 +35,22 @@ export class Flights implements OnInit {
     available_only: false,
   });
 
-  // Screen state is kept in signals so the page refreshes by itself.
+  /** Flights on the current page. */
   flights = signal<Flight[]>([]);
+  /** Total number of matching flights. */
   total = signal(0);
+  /** Current page number. */
   page = signal(1);
+  /** Cards per page. */
   pageSize = signal(9);
+  /** True while flights load. */
   loading = signal(false);
+  /** Error text for the page. */
   error = signal('');
+  /** City names for the search suggestions. */
   cities = signal<string[]>([]);
 
+  /** Number of pages (at least 1). */
   totalPages = computed(() => Math.max(1, Math.ceil(this.total() / this.pageSize())));
 
   /** Page numbers to show: the current page and up to 2 either side. */
@@ -60,6 +71,7 @@ export class Flights implements OnInit {
     return pictureFor(departure);
   }
 
+  /** Pre-fill the form from the address, load cities and flights. */
   ngOnInit(): void {
     // Links such as /flights?from=London (from the Airports page) pre-fill the search.
     const query = this.route.snapshot.queryParamMap;
@@ -81,11 +93,13 @@ export class Flights implements OnInit {
     this.load();
   }
 
+  /** Clear all filters and search again. */
   reset(): void {
     this.form.reset();
     this.search();
   }
 
+  /** Move to another page if it exists. */
   goTo(page: number): void {
     if (page < 1 || page > this.totalPages() || page === this.page()) {
       return;
@@ -94,11 +108,13 @@ export class Flights implements OnInit {
     this.load();
   }
 
+  /** Change the number of cards per page. */
   setPageSize(value: string): void {
     this.pageSize.set(Number(value));
     this.search();
   }
 
+  /** GET /flights with the filled-in filters. */
   private load(): void {
     this.loading.set(true);
     this.error.set('');
