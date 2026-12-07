@@ -6,7 +6,7 @@ import { Flight, FlightFilters } from '../../models/models';
 import { FlightService } from '../../services/flight.service';
 import { errorMessage } from '../../services/api-error';
 import { DurationPipe } from '../../pipes/duration.pipe';
-import { sceneFor } from '../../services/scene';
+import { pictureFor } from '../../services/scene';
 
 @Component({
   selector: 'app-flights',
@@ -57,7 +57,7 @@ export class Flights implements OnInit {
 
   /** Picture for a flight card (depends on the departure time). */
   scene(departure: string): string {
-    return sceneFor(departure);
+    return pictureFor(departure);
   }
 
   ngOnInit(): void {

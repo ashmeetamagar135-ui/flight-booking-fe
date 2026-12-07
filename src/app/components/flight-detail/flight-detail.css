@@ -329,3 +329,7 @@ h2 {
   padding-top: 0.5rem;
   font-size: 1.15rem;
 }
+
+.scene { object-position: center 85%; }
+
+.scene { height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: center; }

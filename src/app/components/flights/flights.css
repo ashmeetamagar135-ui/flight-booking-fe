@@ -148,3 +148,9 @@
   margin: -1.1rem -1.2rem 0.8rem;
   border-radius: 12px 12px 0 0;
 }
+
+.hero-img { object-position: center 32%; }
+
+.thumb { object-position: center 85%; }
+
+.thumb { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }

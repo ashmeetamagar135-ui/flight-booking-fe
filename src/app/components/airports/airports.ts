@@ -2,12 +2,13 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Airport } from '../../models/models';
+import { AirportMap } from '../airport-map/airport-map';
 import { AirportService } from '../../services/airport.service';
 import { errorMessage } from '../../services/api-error';
 
 @Component({
   selector: 'app-airports',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AirportMap],
   templateUrl: './airports.html',
   styleUrl: './airports.css',
 })
@@ -34,6 +35,31 @@ export class Airports implements OnInit {
   nearby = signal<Airport[] | null>(null);
   nearError = signal('');
   locating = signal(false);
+
+  // ---- map (OpenStreetMap, no key needed)
+  selected = signal<Airport | null>(null);
+
+  /** The airport's [lat, lng], or null if the API sent no usable coordinates. */
+  private latLng(a: Airport | null): [number, number] | null {
+    const c = a?.location?.coordinates;
+    if (!c || !Number.isFinite(c[0]) || !Number.isFinite(c[1])) {
+      return null;
+    }
+    return [c[1], c[0]];
+  }
+
+  /** Link to the same place on the full OpenStreetMap site. */
+  bigMapLink = computed(() => {
+    const point = this.latLng(this.selected());
+    return point
+      ? `https://www.openstreetmap.org/?mlat=${point[0]}&mlon=${point[1]}#map=13/${point[0]}/${point[1]}`
+      : 'https://www.openstreetmap.org/';
+  });
+
+  showOnMap(a: Airport): void {
+    this.selected.set(a);
+    document.getElementById('airport-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   ngOnInit(): void {
     this.load();

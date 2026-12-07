@@ -1,5 +1,18 @@
 <h1>Airports</h1>
-<img class="banner-img banner" src="images/airports.svg" alt="" />
+<img class="banner-img banner" src="images/airports.jpg" alt="" />
+
+<section class="card mapcard" id="airport-map" aria-labelledby="map-title">
+  <div class="maphead">
+    <h2 id="map-title">
+      @if (selected(); as s) { {{ s.iata_code }} &middot; {{ s.name }}, {{ s.city }} } @else { Airport map }
+    </h2>
+    <a class="btn btn-ghost" [href]="bigMapLink()" target="_blank" rel="noopener">Open bigger map</a>
+  </div>
+  <app-airport-map [selected]="selected()" (picked)="selected.set($event)" />
+  @if (!selected()) {
+    <p class="hint">Click a pin, or press "Show on map" next to an airport, to zoom in.</p>
+  }
+</section>
 
 <div class="layout">
   <section class="card">
@@ -46,6 +59,12 @@
           <li>
             <span><strong>{{ a.iata_code }}</strong> {{ a.name }}, {{ a.city }}</span>
             <span class="km">{{ a.distance_km }} km</span>
+            <span class="row-actions">
+              <button class="btn btn-ghost" type="button" (click)="showOnMap(a)">Show on map</button>
+              <a class="btn btn-primary" routerLink="/flights" [queryParams]="{ from: a.city }">
+                Flights from here
+              </a>
+            </span>
           </li>
         } @empty {
           <li>No airports in that range. Try a bigger distance.</li>
@@ -82,9 +101,12 @@
             <strong>{{ a.iata_code }}</strong> {{ a.name }}
             <small>{{ a.city }}, {{ a.country }}</small>
           </div>
-          <a class="btn btn-ghost" routerLink="/flights" [queryParams]="{ from: a.city }">
-            Flights from here
-          </a>
+          <span class="row-actions">
+            <button class="btn btn-ghost" type="button" (click)="showOnMap(a)">Show on map</button>
+            <a class="btn btn-ghost" routerLink="/flights" [queryParams]="{ from: a.city }">
+              Flights from here
+            </a>
+          </span>
         </li>
       }
     </ul>

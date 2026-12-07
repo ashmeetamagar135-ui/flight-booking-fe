@@ -10,7 +10,7 @@ import { FlightService } from '../../services/flight.service';
 import { DurationPipe } from '../../pipes/duration.pipe';
 import { Reviews } from '../reviews/reviews';
 import { cardNeedsLast4 } from '../../services/form-validators';
-import { sceneFor } from '../../services/scene';
+import { pictureFor } from '../../services/scene';
 
 /** One line of the seat map. */
 interface SeatRow {
@@ -88,7 +88,7 @@ export class FlightDetail implements OnInit {
   });
 
   scene(departure: string): string {
-    return sceneFor(departure);
+    return pictureFor(departure);
   }
 
   ngOnInit(): void {

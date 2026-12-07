@@ -1,3 +1,4 @@
+@import 'leaflet/dist/leaflet.css';
 /* Global styles shared by every page. */
 :root {
   --navy: #0b4f55;

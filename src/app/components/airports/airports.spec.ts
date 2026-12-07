@@ -1,9 +1,19 @@
+import { Component, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { API_URL } from '../../config';
+import { Airport } from '../../models/models';
+import { AirportMap } from '../airport-map/airport-map';
 import { Airports } from './airports';
+
+/** A stand-in for the real map, so these tests do not load Leaflet. */
+@Component({ selector: 'app-airport-map', template: '' })
+class MapStub {
+  selected = input<Airport | null>(null);
+  picked = output<Airport>();
+}
 
 const airport = (id: string, code: string, city: string, km?: number) => ({
   _id: id,
@@ -18,6 +28,10 @@ describe('Airports page', () => {
   let http: HttpTestingController;
 
   beforeEach(async () => {
+    TestBed.overrideComponent(Airports, {
+      remove: { imports: [AirportMap] },
+      add: { imports: [MapStub] },
+    });
     await TestBed.configureTestingModule({
       imports: [Airports],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],

@@ -37,6 +37,8 @@ export interface Airport {
   name: string;
   city: string;
   country: string;
+  /** GeoJSON point: coordinates are [longitude, latitude]. */
+  location?: { type: string; coordinates: [number, number] };
   /** Only present in "airports near me" results. */
   distance_km?: number;
 }
